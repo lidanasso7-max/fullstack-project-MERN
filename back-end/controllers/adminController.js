@@ -17,7 +17,7 @@ export const adminLogin = async(req ,res)=>{
             return res.status(400).json({message:"invalid password"})
         }
 
-        const token = jwt.sign({id:user._id , isAdmin:user.isAdmin} , process.env.JWT_SECRET , {expiresIn:"id"})
+        const token = jwt.sign({id:user._id , isAdmin:user.isAdmin} , process.env.JWT_SECRET , {expiresIn:"1d"})
         res.json({
             success:true , token , user:{name : user ,  email :user.email}
         })
