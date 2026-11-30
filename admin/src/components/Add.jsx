@@ -3,7 +3,9 @@ import { useState } from "react";
 import axios from "axios";
 
 const Add = () => {
-  const url = "http://localhost:4000";
+
+  const url = "http://localhost:4000"; // the server address :
+
   const [image, setImage] = useState(null);
   const [data, setData] = useState({
     name: "",
@@ -36,7 +38,9 @@ const Add = () => {
     if (image) formData.append("image", image);
 
     try {
+      
       const res = await axios.post(`${url}/api/product/add`, formData);
+
       if (res.data.success) {
         setData({ name: "", description: "", price: "", category: "Men" });
         setImage(null);

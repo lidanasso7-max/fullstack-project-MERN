@@ -56,6 +56,7 @@ const AdminLogin = () => {
             className="w-full p-3 mb-4 rounded-lg bg-white/20 border border-white/20 placeholder-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-white"
             required
           />
+          
           <input
             type="password"
             placeholder="password"

@@ -30,7 +30,7 @@ const Sidebar = () => {
                     Administration Panel
                 </h2>
                 {menuItems.map(({to, label, Icon}) => (
-                    <NavLink key={to} to={to} className={({isActive})=>`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${isActive ? "bg-linear-to-r from-cyan-400 to to-blue-400 text-white shadow-lg scale-105" : "hover:bg-white/10 hover:shadow-md text-gray-200"}`}>
+                    <NavLink key={to} to={to} className={({isActive})=>`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${isActive ? "bg-linear-to-r from-cyan-400  to-blue-400 text-white shadow-lg scale-105" : "hover:bg-white/10 hover:shadow-md text-gray-200"}`}>
                         <Icon className='w-5 h-5'/>
                         <span className='font-semibold'>
                             {label}

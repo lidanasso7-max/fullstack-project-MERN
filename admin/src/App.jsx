@@ -5,13 +5,18 @@ import Sidebar from "./components/Sidebar";
 import ProtectedRoute from "./components/protectedRoute";
 import AdminLogin from "./components/AdminLogin";
 import { Navigate, Route, Routes } from "react-router-dom";
+import {Toaster} from 'react-hot-toast'
+
 
 const App = () => {
   return (
     <>
+      <Toaster/>
       <Sidebar />
       <Routes>
+
         <Route path="/" element={<Navigate to="/admin/login" replace />} />
+
         <Route path="/admin/login" element={<AdminLogin />} />
 
         <Route
