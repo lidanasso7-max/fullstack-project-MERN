@@ -5,16 +5,20 @@ import axios from "axios";
 import { checkCircle, XCircle, Loader2, Section } from "lucide-react";
 
 export const MyOrders = () => {
+
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const { url, token } = useContext(shopContext);
+
   const fetchOrders = async () => {
+
     try {
       const res = await axios.get(
         `${url}/api/order/userorders`,
         {},
         { headers: { token } },
       );
+      
       const data = res.data.data;
       const orderData = Array.isArray(data) ? data : [data];
       setOrders(orderData);
@@ -72,10 +76,16 @@ export const MyOrders = () => {
                   </p>
                   <div className="space-y-2">
                     {order.items?.map((item) => (
-                      <div key={item._id} className="flex justify-between items-center border-b border-r-gray-200 pb-2">
+                      <div
+                        key={item._id}
+                        className="flex justify-between items-center border-b border-r-gray-200 pb-2"
+                      >
                         <div className="flex itemscenter gap-2">
                           {item.image && (
-                            <img src={url + "/images/" + item.image} className="w-12 h-12 object-cover rounded"/>
+                            <img
+                              src={url + "/images/" + item.image}
+                              className="w-12 h-12 object-cover rounded"
+                            />
                           )}
                           <p className="font-semibold text-white">
                             ${item.price * (item.quantity || 1)}
@@ -86,24 +96,25 @@ export const MyOrders = () => {
                   </div>
                 </div>
                 <div className="mt-4 flex justify-between items-center">
-                      <span
-  className={`flex items-center gap-2 font-semibold ${
-    order.status === "delivered"
-      ? "text-green-500"
-      : order.status === "pending"
-        ? "text-yellow-500"
-        : "text-red-500"
-  }`}>
-{order.status === "delivered" && <CheckCircle/>}
-                      {order.status === "pending" && <Loader2 className="animate-spin"/>}
-                      {order.status === "canceled" && <XCircle/>}
-                      {order.status?.charAt(0).toUpperCase() + order.status?.slice(1)}
-                      </span>
-                      
-                      <span className="font-bold text-white">
-                        Total : ${total}
-                      </span>
-                      
+                  <span
+                    className={`flex items-center gap-2 font-semibold ${
+                      order.status === "delivered"
+                        ? "text-green-500"
+                        : order.status === "pending"
+                          ? "text-yellow-500"
+                          : "text-red-500"
+                    }`}
+                  >
+                    {order.status === "delivered" && <CheckCircle />}
+                    {order.status === "pending" && (
+                      <Loader2 className="animate-spin" />
+                    )}
+                    {order.status === "canceled" && <XCircle />}
+                    {order.status?.charAt(0).toUpperCase() +
+                      order.status?.slice(1)}
+                  </span>
+
+                  <span className="font-bold text-white">Total : ${total}</span>
                 </div>
               </div>
             );

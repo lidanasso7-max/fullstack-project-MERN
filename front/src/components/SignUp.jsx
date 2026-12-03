@@ -2,16 +2,50 @@ import React from "react";
 import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
+import {axios} from "axios"
 
 export const SignUp = () => {
   const navigate = useNavigate()
   const [state, setstate] = useState("register");
+  const {url , setToken} = useContext(ShopContext)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
+
+  const onChangeHandler=(event)=>{
+      const name = event.target.value
+      const value = event.target.value
+      setFormData((data)=>({...data , [name] : value}))
+    }
+  
+    const onSignUp =async (event)=>{
+      event.preventDefault()
+      if(formData.password !== formData.confirmPassword){
+        alert("the password doesn't match")
+        return
+      }
+      let newUrl = url
+      if(state==='login'){
+        newUrl +="/api/user/login"
+      }else{
+        newUrl+="/api/user/register"
+      }
+      try{
+        const res = await axios.post(newUrl , formData)
+        if(res.data.success){
+          setToken(res.data.token)
+          localStorage.setItem("token" ,res.data.token )
+          navigate("/")
+        }else{
+          alert(res.data.message)
+        }
+      }catch(err){
+        alert("Error")
+      }
+    }
   return (
     <section className="relative w-full min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/30 backdrop-blur-sm p-10 pointer-events-none">
@@ -19,11 +53,12 @@ export const SignUp = () => {
       </div>
       <div className="relative z-10 w-full max-w-md bg-white/10 backdrop-blur-md p-10 rounded-3xl shadow-2xl">
       <h2 className="text-3xl sm:text-4xl font-extrabold mb-6 text-center">Sign up</h2>
-      <form >
+      <form className="flex flex-col gap-6" onSubmit={onSignUp}>
         <input
           type="text"
           name="name"
           placeholder="Name"
+          onChange={onChangeHandler}
           value={formData.name}
           required
           className="w-full bg-white/15 text-white placeholder-gray-300 px-4 py-3 mb-3 rounded-xl outline-none focus:ring-2 focus:ring-cyan-400"
@@ -31,6 +66,7 @@ export const SignUp = () => {
         <input
           type="email"
           name="email"
+          onChange={onChangeHandler}
           placeholder="Email"
           value={formData.email}
           required
@@ -39,6 +75,7 @@ export const SignUp = () => {
         <input
           type="password"
           name="password"
+          onChange={onChangeHandler}
           placeholder="Password"
           value={formData.password}
           required
@@ -47,6 +84,7 @@ export const SignUp = () => {
         <input
           type="password"
           name="confirmPassword"
+          onChange={onChangeHandler}
           placeholder="confirm Password"
           value={formData.confirmPassword}
           required

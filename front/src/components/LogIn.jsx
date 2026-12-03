@@ -1,14 +1,43 @@
 import { useState , useContext } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { data, useNavigate } from 'react-router-dom'
 import { ShopContext } from '../context/ShopContext'
 
 export const LogIn = () => {
   const navigate = useNavigate()
   const [state , setState] = useState("login")
+  const {url , setToken} = useContext(ShopContext)
   const [formData , setFormData] = useState({
     email:"",
     password:""
   }) 
+
+  const onChangeHandler=(event)=>{
+    const name = event.target.value
+    const value = event.target.value
+    setFormData((data)=>({...data , [name] : value}))
+  }
+
+  const onLogin=async (event)=>{
+    event.preventDefault()
+    let newUrl = url
+    if(state==='login'){
+      newUrl +="/api/user/login"
+    }else{
+      newUrl+="/api/user/register"
+    }
+    try{
+      const res = await axios.post(newUrl , formData)
+      if(res.data.success){
+        setToken(res.data.token)
+        localStorage.setItem("token" ,res.data.token )
+        navigate("/")
+      }else{
+        alert(res.data.message)
+      }
+    }catch(err){
+      alert("Error")
+    }
+  }
 
   return (
     <section className="relative w-full min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10 flex items-center justify-center">
@@ -17,10 +46,11 @@ export const LogIn = () => {
       </div>
       <div className="relative z-10 w-full max-w-md bg-white/10 backdrop-blur-md p-10 rounded-3xl shadow-2xl">
       <h2 className="text-3xl sm:text-4xl font-extrabold mb-6 text-center">Log in</h2>
-      <form >
+      <form className='flex flex-col gap-6' onSubmit={onLogin}>
         <input
           type="email"
           name="email"
+          onChange={onChangeHandler}
           placeholder="Email"
           value={formData.email}
           required
@@ -28,6 +58,7 @@ export const LogIn = () => {
         />
         <input
           type="password"
+          onChange={onChangeHandler}
           name="password"
           placeholder="Password"
           value={formData.password}
