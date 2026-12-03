@@ -6,7 +6,7 @@ const orderRouter = express.Router()
 
 orderRouter.post("/place" , authMiddleware, placeOrder)
 orderRouter.post("/verify" ,authMiddleware, verifyOrder)
-orderRouter.post("userorders" ,authMiddleware, userOrders)
+orderRouter.post("/userorders" ,authMiddleware, userOrders)
 orderRouter.post("/list" ,authMiddleware, listOrders)
 orderRouter.post("/status" ,authMiddleware, updateStatus)
 

@@ -13,6 +13,27 @@ export const Verify = () => {
   const navigate = useNavigate();
   const [status , setStatus] = useState("loading")
 
+  useEffect(()=>{
+    if(!token) return
+      
+    const verifyPayment = async()=>{
+        try{
+          const res = await axios.post(`${url}/api/order/verify` , {success , orderId})
+          if(res.data.success){
+            await clearCart()
+            setStatus("success")
+            setTimeout(()=>navigate("/myorders") , 2000)
+          }else{
+          setStatus("error")
+          setTimeout(()=>navigate("/") , 2000)}
+      }catch(err){
+          console.log(err)
+          setStatus("error")
+          setTimeout(()=>navigate("/") , 2000)
+        }}
+        verifyPayment()
+  },[success , orderId , url , navigate , token])
+
   return (
     <section className='min-h-screen flex items-center justify-center bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white px-6'>
       <div className='text-center flex flex-col items-center'>

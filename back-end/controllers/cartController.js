@@ -8,11 +8,12 @@ const addToCart = async (req, res) => {
     if (!userDate) {
       return res.status(404).json({ success: false, message: "User Not Found" });
     }
-    let cartDate = userDate.cartDate || {};
+    let cartData = userDate.cartData || {};
+    const quantity = Number(req.body.quantity) || 1;
     if (!cartData[itemId]) {
-      cartDate[itemId] = 1;
+      cartData[itemId] = quantity;
     }else{
-      cartData[itemId] +=1
+      cartData[itemId] += quantity
     }
     await userModel.findByIdAndUpdate(userId, { cartData });
     res.json({ success: true, message: "added to cart" });
