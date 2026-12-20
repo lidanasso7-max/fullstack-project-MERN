@@ -11,6 +11,7 @@ export const Cart = () => {
     addToCart,
     removeFromCart,
     getTotalCartAmount,
+    url
   } = useContext(ShopContext);
 
   const navigate = useNavigate();
@@ -19,8 +20,8 @@ export const Cart = () => {
 
   const cartProducts = Object.keys(cartItems).map((id) => {
     const product = all_products.find((p) => p._id === id);
-    return { ...product, quantity: cartItems[id] };
-  });
+    return product ? { ...product, quantity: cartItems[id] } : null;
+  }).filter(Boolean);
 
   return (
     <section className="relative w-full min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-950 text-white py-24 px-6 sm:px-10">
@@ -52,7 +53,7 @@ export const Cart = () => {
               >
                 <div className="flex items-center justify-around gap-6">
                   <img
-                    src={item.image}
+                    src={`${url}/images/${item.image}`}
                     className="w-24 h-24 object-contain rounded-xl"
                   />
 

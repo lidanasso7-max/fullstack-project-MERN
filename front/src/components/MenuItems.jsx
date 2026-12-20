@@ -14,6 +14,9 @@ export const menuItemsData = [
 
 export const MenuItems = ({ setSidebarOpen, isMobile }) => {
   const navigate = useNavigate();
+  const closeSidebar = () => {
+    if (setSidebarOpen) setSidebarOpen(false);
+  };
 
   const { cartItems, token, setToken } = useContext(ShopContext);
 
@@ -25,7 +28,7 @@ export const MenuItems = ({ setSidebarOpen, isMobile }) => {
     localStorage.removeItem("token");
     setToken(false);
     navigate("/");
-    setSidebarOpen(false);
+    closeSidebar();
   };
 
   return (
@@ -41,8 +44,8 @@ export const MenuItems = ({ setSidebarOpen, isMobile }) => {
             offset={-80}
             duration={500}
             spy={true}
-            onClick={() => setSidebarOpen((prev) => !prev)}
-            className="flex items-center gap-3 px-4 py-3 rounded-lg h-[35px] transition-all shrink-0 w-auto min-w-[80px] text-gray-200 hover:bg-white/10 hover:text-white hover:shadow-xl cursor-pointer"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 px-4 py-3 rounded-lg h-8.75 transition-all shrink-0 w-auto min-w-20 text-gray-200 hover:bg-white/10 hover:text-white hover:shadow-xl cursor-pointer"
             activeClass="bg-gradient-to-r from-indigo-500 to-pink-500 text-white shadow-lg"
           >
             <Icon className="w-6 h-6" />
@@ -53,9 +56,9 @@ export const MenuItems = ({ setSidebarOpen, isMobile }) => {
             key={to}
             onClick={() => {
               navigate("/");
-              setSidebarOpen((prev) => !prev);
+              closeSidebar();
             }}
-            className="flex items-center gap-3 px-4 py-4 rounded-lg h-[35px] transition-all shrink-0 w-auto min-w-[80px] text-gray-200 hover:bg-white/10 hover:shadow-md cursor-pointer"
+            className="flex items-center gap-3 px-4 py-4 rounded-lg h-8.75 transition-all shrink-0 w-auto min-w-20 text-gray-200 hover:bg-white/10 hover:shadow-md cursor-pointer"
           >
             <Icon className="w-6 h-6" />
             <span className="font-semibold text-base">{label}</span>
@@ -66,9 +69,9 @@ export const MenuItems = ({ setSidebarOpen, isMobile }) => {
       <button
         onClick={() => {
           navigate("/cart");
-          setSidebarOpen((prev) => !prev);
+          closeSidebar();
         }}
-        className="relative flex items-center gap-3 px-4 py-3 rounded-lg h-[35px] transition-all shrink-0 w-auto min-w-[80px] text-gray-200 cursor-pointer"
+        className="relative flex items-center gap-3 px-4 py-3 rounded-lg h-8.75 transition-all shrink-0 w-auto min-w-20 text-gray-200 cursor-pointer"
       >
         <ShoppingBag className="w-6 h-6" />
         {totalItems > 0 && (
@@ -82,7 +85,7 @@ export const MenuItems = ({ setSidebarOpen, isMobile }) => {
         <button
           onClick={() => {
             navigate("/login");
-            setSidebarOpen((prev) => !prev);
+            closeSidebar();
           }}
           className="flex items-center gap-2 px-4 py-3 rounded-lg bg-cyan-400 text-white font-semibold hover:bg-cyan-500 transition-all"
         >
@@ -90,13 +93,13 @@ export const MenuItems = ({ setSidebarOpen, isMobile }) => {
         </button>
       ) : (
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 px-4 py-3 rounded-lg h-[35px] cursor-pointer bg-white/10 text-white font-semibold hover:bg-white/20 transition-all">
+          <div className="flex items-center gap-2 px-4 py-3 rounded-lg h-8.75 cursor-pointer bg-white/10 text-white font-semibold hover:bg-white/20 transition-all">
             <User className="w-6 h-6 " />
             <span>profile</span>
           </div>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 px-4 py-3 rounded-lg h-[35px] cursor-pointer bg-red-500 text-white font-semibold hover:bg-red-600 transition-all "
+            className="flex items-center gap-2 px-4 py-3 rounded-lg h-8.75 cursor-pointer bg-red-500 text-white font-semibold hover:bg-red-600 transition-all "
           >
             Log Out
           </button>

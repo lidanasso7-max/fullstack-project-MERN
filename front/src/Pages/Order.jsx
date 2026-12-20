@@ -1,10 +1,11 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState , useContext } from 'react'
 import { ShopContext } from '../context/ShopContext'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
 
 export const Order = () => {
-  const {cartItems , all_products , getTotalCartAmount } = useContext(ShopContext)
+  const {cartItems , all_products , getTotalCartAmount , url , token } = useContext(ShopContext)
 
   const navigate = useNavigate()
 
@@ -26,15 +27,43 @@ export const Order = () => {
     setShipping({...shipping , [e.target.name] : e.target.value})
   }
 
-  const handleConfirmOrder = ()=>{
+  const placeOrder = async (e)=>{
+    e.preventDefault()
     if(!shipping.name || !shipping.address || !shipping.city || !shipping.phone){
       alert("please fill all shipping data")
       return;
-    }else{
-      alert("request has been send successuly ✅")
-      navigate("/")
+    }
+
+    const orderItems = cartProducts.map((item) => ({
+      ...item,
+      quantity: item.quantity,
+    }));
+
+    const orderData = {
+      address: shipping,
+      items: orderItems,
+      amount: getTotalCartAmount() + 2,
+    };
+
+    try {
+      const res = await axios.post(`${url}/api/order/place`, orderData, { headers: { token } });
+      if (res.data.success) {
+        window.location.replace(res.data.session_url);
+      } else {
+        alert(res.data.message || "Error placing order");
+      }
+    } catch (error) {
+      console.log(error);
+      alert("Error placing order");
     }
   }
+  useEffect(()=>{
+    if(!token){
+      navigate("/cart")
+    }else if (getTotalCartAmount()=== 0){
+      navigate("/cart")
+    }
+  } , [token])
   return (
 
    <section className='realative w-full min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 sm:px-10 '>
@@ -79,13 +108,15 @@ export const Order = () => {
                     shipping Details
                   </h3>
                   <div className='space-y-6'>
+                    <form onSubmit={placeOrder}>
                     <input type="text" name='name' placeholder='full name' value={shipping.name} onChange={handleChange} className='w-full bg-white/15 text-white placeholder-gray-300 px-4 py-3 rounded-xl outline-none focus-2 focus:ring-cyan-400'/>
-                    <input type="text" name='address' placeholder='full adress' value={shipping.adress} onChange={handleChange} className='w-full bg-white/15 text-white placeholder-gray-300 px-4 py-3 rounded-xl outline-none focus-2 focus:ring-cyan-400'/>
+                    <input type="text" name='address' placeholder='full address' value={shipping.address} onChange={handleChange} className='w-full bg-white/15 text-white placeholder-gray-300 px-4 py-3 rounded-xl outline-none focus-2 focus:ring-cyan-400'/>
                     <input type="text" name='city' placeholder='city' value={shipping.city} onChange={handleChange} className='w-full bg-white/15 text-white placeholder-gray-300 px-4 py-3 rounded-xl outline-none focus-2 focus:ring-cyan-400'/>
-                    <input type="text" name='phone' placeholder='' value={shipping.phone} onChange={handleChange} className='w-full bg-white/15 text-white placeholder-gray-300 px-4 py-3 rounded-xl outline-none focus-2 focus:ring-cyan-400'/>
-                    <button onClick={handleConfirmOrder} className='w-full bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-semibold py-3 rounded-xl hover:opacity-90 transition-all mt-4'>
+                    <input type="text" name='phone' placeholder='phone number' value={shipping.phone} onChange={handleChange} className='w-full bg-white/15 text-white placeholder-gray-300 px-4 py-3 rounded-xl outline-none focus-2 focus:ring-cyan-400'/>
+                    <button type="button" onClick={placeOrder} className='w-full bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-semibold py-3 rounded-xl hover:opacity-90 transition-all mt-4'>
                       Confirm Order
                     </button>
+                    </form>
                   </div>
               </div>
           </div>

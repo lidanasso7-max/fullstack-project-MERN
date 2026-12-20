@@ -11,9 +11,10 @@ const Orders = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await axios.get(`${url}/api/orders/list`);
+      const res = await axios.get(`${url}/api/order/list` , { headers: { token: localStorage.getItem("adminToken") } });
       if (res.data.success) {
         setOrders(res.data.data);
+        setLoading(false)
       } else {
         toast.err("Error");
       }
@@ -28,18 +29,19 @@ const Orders = () => {
       const res = await axios.post(`${url}/api/order/status`, {
         orderId,
         status: newStatus,
-      });
+      },
+    { headers: { token: localStorage.getItem("adminToken") } });
       if (res.data.success) {
         setOrders((prev) =>
           prev.map((order) =>
-            order.__id === orderId ? { ...order, status: newStatus } : order,
+            order._id === orderId ? { ...order, status: newStatus } : order,
           ),
         );
       } else {
-        toast.error("Error");
+        toast.error(res.data.message || "Unable to update order status");
       }
     } catch (err) {
-      console.log(err);
+      toast.error(err.response?.data?.message || "Unable to update order status");
     }
   };
   
@@ -68,7 +70,7 @@ const Orders = () => {
             const total =
               order.items?.reduce(
                 (sum, item) => sum + item.price * (item.quantity || 1),
-                0,
+                0
               ) || 0;
             return (
               <div
@@ -123,7 +125,7 @@ const Orders = () => {
                     onChange={(e) => updateStatus(order._id, e.target.value)}
                     className="border rounded-lg px-2 py-1 text-gray-800 font-semibold cursor-pointer text-sm"
                   >
-                    <option value="Pending">Pending</option>
+                    <option value="pending">Pending</option>
                     <option value="on the way">On the way</option>
                     <option value="delivered">Delivered</option>
                   </select>

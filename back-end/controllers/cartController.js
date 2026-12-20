@@ -4,6 +4,7 @@ const addToCart = async (req, res) => {
   try {
     const userId = req.userId;
     const { id: itemId } = req.body;
+    const removeAll = req.body.removeAll === true;
     let userDate = await userModel.findById(userId);
     if (!userDate) {
       return res.status(404).json({ success: false, message: "User Not Found" });
@@ -35,7 +36,11 @@ const removeFromCart = async (req, res) => {
     }
     if (itemId) {
       if (userData.cartData[itemId]) {
-        userData.cartData[itemId] -= 1;
+        if (removeAll) {
+          delete userData.cartData[itemId];
+        } else {
+          userData.cartData[itemId] -= 1;
+        }
         if (userData.cartData[itemId] <= 0) delete userData.cartData[itemId];
       }
     } else {

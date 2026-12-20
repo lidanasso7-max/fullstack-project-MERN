@@ -1,5 +1,5 @@
 import { useState, useContext } from 'react'
-import { categories, all_products } from "../assets/data"
+import { categories } from "../assets/data"
 import { ShoppingBag } from 'lucide-react'
 import { ShopContext } from '../context/ShopContext'
 import { useNavigate } from 'react-router-dom'
@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom'
 export const Catigories = () => {
   const navigate = useNavigate()
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const {addToCart} = useContext(ShopContext);
+  const {addToCart , url , all_products} = useContext(ShopContext);
   const filterProducts = selectedCategory === "All"
     ? all_products
     : all_products.filter((product) => product.category === selectedCategory);
@@ -40,7 +40,7 @@ export const Catigories = () => {
           {filterProducts.map((Product) => (
             <div key={Product._id} onClick={()=>navigate(`/product/${Product._id}`)} className='bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl overflow-hidden shadow-2xl hover:scale-105 hover:shadow-cyan-400/30 transition-all duration-500'>
               <div  className='relative w-full h-64 flex items-center justify-center bg-linear-to-b from-purple-800/40 to-transparent'> 
-                <img src={Product.image} alt={Product.name} className='object-contain w-56 h-56 hover:scale-105 duration-500' />
+                <img src={url + "/images/" + Product.image} alt={Product.name} className='object-contain w-56 h-56 hover:scale-105 duration-500' />
               </div>
               <div className='p-5 text-left'>
                 <h3 className='text-xl font-bold mb-2 truncate'>

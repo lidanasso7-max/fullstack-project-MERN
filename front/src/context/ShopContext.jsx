@@ -30,13 +30,14 @@ const ShopContextProvider = ({ children }) => {
     }, [cartItems]);
 
     // add to cart function
-    const addToCart = async (id , quantity =1) => {
+    const addToCart = async (id) => {
+        const productId = id.toString()
         setCartItems((prev) => ({
             ...prev,
             [id]: prev[id] ? prev[id] + quantity : quantity
         }));
         if(token){
-            await axios.post(`${url}/api/cart/add` , {id:productId} , {headers:{token}} )
+            await axios.post(`${url}/api/cart/add`, { id, quantity }, { headers: { token } });
         }
     };
 
@@ -51,7 +52,7 @@ const ShopContextProvider = ({ children }) => {
 
         if(token){
             try{
-                await axios.post(`${url}/api/cart/remove` , {id:productId} , {headers:{token}})
+                await axios.post(`${url}/api/cart/remove`, { id, removeAll }, { headers: { token } });
             }catch(err){
             console.log(err)
         }
@@ -61,7 +62,7 @@ const ShopContextProvider = ({ children }) => {
     const clearCart = async()=>{
         if(!token) console.log("Error")
             try{
-                const res = await axios.post(`${url}/api/cart/clear` , {} , {headers:{token}} )
+                await axios.post(`${url}/api/cart/clear`, {}, { headers: { token } });
                 setCartItems({})
             }catch(err){
                 console.log(err)
@@ -78,7 +79,7 @@ const ShopContextProvider = ({ children }) => {
 
     const fetchProductList = async () => {
         try{
-            const res = await axios.get(`${url}/api/products`)
+            const res = await axios.get(`${url}/api/product/list`)
             setProducts(res.data.data || [])
         }
         catch(err){
@@ -88,7 +89,8 @@ const ShopContextProvider = ({ children }) => {
     }
 
     const loadCartData = async(token)=>{
-        const res = await axios.post(url +"api/cart/get" , {} , {headers:{token}})
+        const res = await axios.post(`${url}/api/cart/get`, {}, { headers: { token } });
+        if (res.data.success) setCartItems(res.data.cartData || {});
     }
 
     useEffect(()=>{
@@ -103,7 +105,7 @@ const ShopContextProvider = ({ children }) => {
     },[])
 
     const value = {
-        all_products: allProducts,
+        all_products: products,
         cartItems,
         addToCart,
         removeFromCart,

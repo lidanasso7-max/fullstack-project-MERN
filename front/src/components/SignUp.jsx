@@ -1,8 +1,7 @@
-import React from "react";
 import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
-import {axios} from "axios"
+import axios from "axios";
 
 export const SignUp = () => {
   const navigate = useNavigate()
@@ -16,7 +15,7 @@ export const SignUp = () => {
   });
 
   const onChangeHandler=(event)=>{
-      const name = event.target.value
+      const name = event.target.name
       const value = event.target.value
       setFormData((data)=>({...data , [name] : value}))
     }

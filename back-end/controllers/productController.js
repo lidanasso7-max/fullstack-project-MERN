@@ -3,21 +3,23 @@ import productModel from "../models/productModel.js"
 import fs from "fs"
 
 const addProduct = async(req ,res)=>{
-    let image_filename = `${req.file.filename}`;
-    
-    const product = new productModel({
-        name:req.body.name,
-        description : req.body.description,
-        price:req.body.price,
-        category: req.body.category,
-        image:image_filename
-    })
     try{
+        if (!req.file) {
+            return res.status(400).json({ success: false, message: "Product image is required" });
+        }
+
+        const product = new productModel({
+            name: req.body.name,
+            description: req.body.description,
+            price: req.body.price,
+            category: req.body.category,
+            image: req.file.filename
+        });
         await product.save()
         res.json({success : true , message:"product Added"})
     }catch(err){
         console.log(err)
-        res.json({success:false , message:err.message})
+        res.status(500).json({success:false , message:err.message})
     }
 }
 

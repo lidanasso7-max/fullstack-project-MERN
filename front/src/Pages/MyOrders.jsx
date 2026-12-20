@@ -1,19 +1,18 @@
-import React from "react";
-import React, { useContext, useEffect, useState } from "react";
-import { shopContext } from "../context/ShopContext";
+import  { useContext, useEffect, useState } from "react";
+import { ShopContext } from "../context/ShopContext";
 import axios from "axios";
-import { checkCircle, XCircle, Loader2, Section } from "lucide-react";
+import { CheckCircle, XCircle, Loader2 } from "lucide-react";
 
 export const MyOrders = () => {
 
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { url, token } = useContext(shopContext);
+  const { url, token } = useContext(ShopContext);
 
   const fetchOrders = async () => {
 
     try {
-      const res = await axios.get(
+      const res = await axios.post(
         `${url}/api/order/userorders`,
         {},
         { headers: { token } },
@@ -57,10 +56,8 @@ export const MyOrders = () => {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {orders.map((order) => {
             const total =
-              order.yems?.reduce(
-                (sum, item) => sum + item.price * (item.quantity || 1),
-                0,
-              ) || 0;
+              order.items?.reduce(
+                (sum, item) => sum + item.price * (item.quantity || 1),0) || 0;
             return (
               <div
                 key={order._id}
@@ -87,10 +84,13 @@ export const MyOrders = () => {
                               className="w-12 h-12 object-cover rounded"
                             />
                           )}
-                          <p className="font-semibold text-white">
-                            ${item.price * (item.quantity || 1)}
+                          <p className="text-white">
+                            {item.name} X {item.quantity || 1}
                           </p>
                         </div>
+                        <p className="font-semibold text-white">
+                            ${item.price * (item.quantity || 1)}
+                          </p>
                       </div>
                     ))}
                   </div>

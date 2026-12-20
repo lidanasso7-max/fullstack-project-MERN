@@ -1,9 +1,9 @@
 import jwt from 'jsonwebtoken'
 
-const authMiddleware = async(req , res)=>{
+const authMiddleware = async(req, res, next)=>{
     const {token} = req.headers
     if(!token){
-        res.json({success:false , message : "login again"})
+        return res.status(401).json({success:false , message : "login again"})
     }
 
     try{
@@ -12,7 +12,7 @@ const authMiddleware = async(req , res)=>{
         next()
     }catch(err){
         console.log(err)
-        res.json({success:false , message : err.message})
+        return res.status(401).json({success:false , message : err.message})
     }
 }
 

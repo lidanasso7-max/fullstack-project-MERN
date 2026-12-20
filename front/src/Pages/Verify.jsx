@@ -3,13 +3,13 @@ import { useContext , useState , useEffect } from 'react';
 import { useNavigate , useSearchParams } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 import {CheckCircle , XCircle , Loader2} from "lucide-react";
+import axios from "axios";
 
 export const Verify = () => {
   const [searchParams] = useSearchParams()
   const success = searchParams.get("success")
   const orderId = searchParams.get("orderId")
-  const storedToken = localStorage.getItem("Token")
-  const {url , clearCart , removeFormCart , setCartItems , token , getTotalCartAmount} = useContext(ShopContext)
+  const {url , clearCart , token} = useContext(ShopContext)
   const navigate = useNavigate();
   const [status , setStatus] = useState("loading")
 
@@ -18,11 +18,11 @@ export const Verify = () => {
       
     const verifyPayment = async()=>{
         try{
-          const res = await axios.post(`${url}/api/order/verify` , {success , orderId})
+          const res = await axios.post(`${url}/api/order/verify`, { success, orderId }, { headers: { token } })
           if(res.data.success){
             await clearCart()
             setStatus("success")
-            setTimeout(()=>navigate("/myorders") , 2000)
+            setTimeout(()=>navigate("/orders") , 2000)
           }else{
           setStatus("error")
           setTimeout(()=>navigate("/") , 2000)}

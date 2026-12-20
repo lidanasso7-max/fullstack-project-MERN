@@ -71,4 +71,67 @@ const registerUser = async (req, res) => {
     
   }
 };
+
+export const getAllUsers = async(req ,res)=>{
+  try{
+    const users = await userModel.find().select("-password")
+    res.json({success:false , message:"Error"})
+  }catch(err){
+    console.log(err)
+    res.json({success:false , message :"Error"})
+  }
+}
+
+export const deleteUser = async(req , res)=>
+  {
+  try{
+    const {id} = req.params
+    const deletedUser = await userModel.findByIdAndDelete(id)
+    if(!deletedUser){
+      return res.status(500).json({success:false , message:"Error"})
+    }
+    res.json({success : true , message : ""})
+  }catch(err){
+    console.error(err)
+    res.json({success : false , message:"Error"})
+  }
+}
+
+export const makeAdmin = async(req , res)=>{
+  try{
+    const {id} = req.params
+    const updatedUser = await userModel.findByIdAndUpdate(
+      id,
+      {role:"admin"},
+      {new:true}
+    )
+    if(!updatedUser){
+      return res.status(404).json({success:false , message:"the user not exist"})
+    }
+    res.json({success :true , message:"The user has been promoted to  Admin" , data:updatedUser})
+  }catch(err){
+    console.error("something wrong happens while promoting the user❌",err)
+    res.status(500).json({success:false , message:"server issue"})
+  }
+}
+
+export const demoteToUser = async(req ,res)=>{
+  try {
+    const {id} = req.params
+    const user = userModel.findById(id)
+    if(!user){
+      return res.staus(404).json({success:flase  , message :"user Not Found"})
+    }
+    if(user.role !== "admin"){
+      return res.status(400).json({success:flase , message : 'the user not admin'})
+    }
+    user.role = "user"
+    await user.save()
+    res.json({success:true , message : "the user returned admin successfully " , user})
+  }catch(err){
+      res.status(500).json({success:false , message:err.message})
+  }
+}
+
+
 export {loginUser , registerUser}

@@ -9,7 +9,7 @@ const Add = () => {
   const [image, setImage] = useState(null);
   const [data, setData] = useState({
     name: "",
-    discription: "",
+    description : "",
     price: "",
     category: "Men",
   });
@@ -19,7 +19,7 @@ const Add = () => {
     setData((prev) => ({ ...prev, [name]: value }));
   };
 
-  onImageChange = (event) => {
+  const onImageChange = (event) => {
     if (event.target.files && event.target.files[0]) {
       setImage(event.target.files[0]);
     }
@@ -45,10 +45,12 @@ const Add = () => {
         setData({ name: "", description: "", price: "", category: "Men" });
         setImage(null);
         alert("the product added successfully ✅");
+      } else {
+        alert(res.data.message || "Unable to add product");
       }
     } catch (err) {
       console.log(err);
-      alert("Error happen while adding the product");
+      alert(err.response?.data?.message || "Error happened while adding the product");
     }
   };
 
@@ -68,7 +70,8 @@ const Add = () => {
               name="name"
               placeholder="product Name"
               value={data.name}
-              onChange={onChangHandler}
+              onChange={onChangeHandler}
+              required
               className={`w-full px-4 py-3 rounded-xl bg-white/15 text-white placeholder-gray-300 focus:ring-2 focus:ring-cyan-400 outline-none`}
             />
             <input
@@ -76,21 +79,24 @@ const Add = () => {
               name="description"
               placeholder="product description"
               value={data.description}
-              onChange={onChangHandler}
+              onChange={onChangeHandler}
+              required
               className={`w-full px-4 py-3 rounded-xl bg-white/15 text-white placeholder-gray-300 focus:ring-2 focus:ring-cyan-400 outline-none`}
             />
             <input
               type="number"
-              name="number"
+              name="price"
               placeholder="price"
               value={data.price}
-              onChange={onChangHandler}
+              onChange={onChangeHandler}
+              min="0"
+              required
               className={`w-full px-4 py-3 rounded-xl bg-white/15 text-white placeholder-gray-300 focus:ring-2 focus:ring-cyan-400 outline-none`}
             />
             <select
               name="category"
               value={data.category}
-              onChange={onChangHandler}
+              onChange={onChangeHandler}
               className="w-full px-4 py-3 rounded-xl bg-white/15 text-white placeholder-gray-300 focus:ring-2 focus:ring-cyan-400 outline-none"
             >
               <option>Men</option>
@@ -103,7 +109,8 @@ const Add = () => {
             <input
               type="file"
               accept="image/*"
-              onChange={{ onChangHandler }}
+              onChange={onImageChange}
+              required
               className="w-full text-white"
             />{" "}
             Add Image

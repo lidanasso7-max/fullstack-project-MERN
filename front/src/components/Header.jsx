@@ -47,7 +47,7 @@ export const Header = () => {
       </header>
 
       {/* sidebar mobile */}
-      <aside className={`fixed top-12 right-0 h-full w-72 bg-linear-to-b from-indigo-900 to-pink-900 shadow-2xl backdrop:blur-md transform transition-transform duration-500 z-40 ${sidebarOpen ? "trasnlate-x-0" : "translate-x-full"}`}>
+      <aside className={`fixed top-12 right-0 h-full w-72 bg-linear-to-b from-indigo-900 to-pink-900 shadow-2xl backdrop:blur-md transform transition-transform duration-500 z-40 ${sidebarOpen ? "translate-x-0" : "translate-x-full"}`}>
         
         <div className="flex justify-end p-4">
           <button onClick={()=>setSidebarOpen(false)} className="text-white p-3 hover:bg-white/20 rounded-lg duration-300">

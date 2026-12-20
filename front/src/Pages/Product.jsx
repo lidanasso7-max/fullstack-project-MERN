@@ -5,7 +5,7 @@ import { ShopContext } from "../context/ShopContext";
 import { Minus, Plus,  } from "lucide-react";
 
 export const Product = () => {
-  const { addToCart, all_products } = useContext(ShopContext);
+  const { addToCart, all_products , url} = useContext(ShopContext);
   const { productId } = useParams();
   const product = all_products.find((p) => p._id === productId);
 
@@ -31,7 +31,7 @@ export const Product = () => {
     <section className="relative w-full min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10">
       <div className="max-w-6xl mx-auto bg-white/10 backdrop-blur-md rounded-3xl p-10 flex flex-col md:flex-row gap-10 shadow-2xl">
         <div className="md:w-1/2 flex items-center justify-center bg-white/5 rounded-3xl p-6">
-          <img alt={product.name} src={product.image} className="w-64 h-64 rounded-2xl" />
+          <img alt={product.name} src={url + "/images/" +product.image} className="w-64 h-64 rounded-2xl" />
         </div>
         <div className="flex-1 flex flex-col gap-6">
           <h2 className="text-4xl font-extrabold">{product.name}</h2>

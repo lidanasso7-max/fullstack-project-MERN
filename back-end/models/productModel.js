@@ -1,12 +1,14 @@
-import mongoose, { Schema } from 'mongoose'
+import mongoose, { Schema } from "mongoose";
 
 const productSchema = new Schema({
-    name :{type:String , required:true},
-    description:{type:String , required:true},
-    price :{type:String , required :true},
-    Image:{type:String , required:true},
-    category:{type:String , required:true}
-})
+  name: { type: String, required: true },
+  description: { type: String, required: true },
+  price: { type: Number, required: true, min: 0 },
+  image: { type: String, required: true },
+  category: { type: String, required: true },
+});
 
-const prouductModel = mongoose.models.product || mongoose.model("product" , productSchema)
-export default productSchema;
+const productModel =
+  mongoose.models.product || mongoose.model("product", productSchema);
+
+export default productModel;
