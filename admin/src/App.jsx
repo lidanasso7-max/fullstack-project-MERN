@@ -6,6 +6,7 @@ import ProtectedRoute from "./components/protectedRoute";
 import AdminLogin from "./components/AdminLogin";
 import { Navigate, Route, Routes } from "react-router-dom";
 import {Toaster} from 'react-hot-toast'
+import Users from "./components/Users";
 
 
 const App = () => {
@@ -42,6 +43,15 @@ const App = () => {
           element={
             <ProtectedRoute>
               <Orders />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/users"
+          element={
+            <ProtectedRoute>
+              <Users />
             </ProtectedRoute>
           }
         />
