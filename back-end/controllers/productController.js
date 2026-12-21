@@ -5,7 +5,7 @@ import fs from "fs"
 const addProduct = async(req ,res)=>{
     try{
         if (!req.file) {
-            return res.status(400).json({ success: false, message: "Product image is required" });
+            return req.file.buffer.toString("base64")
         }
 
         const product = new productModel({
@@ -13,7 +13,7 @@ const addProduct = async(req ,res)=>{
             description: req.body.description,
             price: req.body.price,
             category: req.body.category,
-            image: req.file.filename
+            image: ImageData
         });
         await product.save()
         res.json({success : true , message:"product Added"})
@@ -38,8 +38,9 @@ const listProducts = async(req ,res)=>{
 const removeProduct = async(req,res)=>{
     try{
         const product = await productModel.findById(req.body.id)
-        console.log(req.body)
-        fs.unlink( `uploads/${product.image}` , ()=>{} )
+        if(!product){
+            return res.json({success:false , message:"product not found"})
+        }
         await productModel.findbyIdAndDelete(req.body.id)
         res.json({success :true , message : "product Removed"})
     }catch(err){
