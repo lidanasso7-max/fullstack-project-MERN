@@ -9,7 +9,7 @@ export const adminLogin = async(req ,res)=>{
         if(!user){
             return res.status(404).json({message:"User Not Found"})
         }
-        if(!user.isAdmin){
+        if(user.role !=="admin"){
             return res.status(403).json({message:"Not an Admin"})
         }
         const isMatch = await bcrypt.compare(password , user.password)

@@ -88,7 +88,7 @@ export const Order = () => {
               <div className='space-y-6'>
                 {cartProducts.map((item)=>(
                   <div key={item._id} className='flex items-center gap-4 bg-white/10 p-4 rounded-2xl shadow-lg border border-white/20'>
-                      <img src={item.image} className='w-20 h-20 object-contain rounded-xl' />
+                      <img src={url + "/images/" + item.image} className='w-20 h-20 object-contain rounded-xl' />
                       <div>
                         <h3 className='text-lg font-semibold'>{item.name}</h3>
                         <p className='text-sm text-gray-300'>quantity : {item.quantity}</p>

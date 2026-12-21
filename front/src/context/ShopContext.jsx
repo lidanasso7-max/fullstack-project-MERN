@@ -30,7 +30,7 @@ const ShopContextProvider = ({ children }) => {
     }, [cartItems]);
 
     // add to cart function
-    const addToCart = async (id) => {
+    const addToCart = async (id , quantity = 1) => {
         const productId = id.toString()
         setCartItems((prev) => ({
             ...prev,

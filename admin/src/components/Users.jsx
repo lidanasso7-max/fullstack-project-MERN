@@ -10,7 +10,7 @@ const Users = () => {
 
     const demoteToUser = async(id)=>{
         try{
-            await axios.put(`${url}/api/user/demote/${id}`)
+            await axios.put(`${url}/api/users/demote/${id}`)
             setUsers((prev)=>prev.map((u)=>(u._id===id ? {...u,role:"user"} : u)))
             alert("the user returned to normal user successfully ✅")
         
@@ -22,7 +22,7 @@ const Users = () => {
 
     const promoteToAdmin = async(id)=>{
         try{
-            await axios.put(`${url}/api/user/make-admin/${id}`)
+            await axios.put(`${url}/api/users/make-admin/${id}`)
             setUsers((prev)=>prev.map((u)=>(u._id ===id ? {...u,role:"admin"} : u)))
         } catch(err){
             console.log("something wrong while promoting the user to admin ❌", err)
@@ -32,7 +32,7 @@ const Users = () => {
 
     const fetchUsers = async()=>{
         try{
-            const res = await axios.get(`${url}/api/user/list`)
+            const res = await axios.get(`${url}/api/users/list`)
             if(res.data && res.data.success){
                 setUsers(res.data.data || [])
             }else{
@@ -48,7 +48,7 @@ const Users = () => {
     const deleteUser = async(id)=>{
         if(!window.confirm("are you sure you want to delte that user?")) return;
             try{
-                const res = await axios.delete(`${url}/api/user/delete/${id}`)
+                const res = await axios.delete(`${url}/api/users/delete/${id}`)
                 if(res.data && res.data.success){
                     setusers((prev)=> prev.filter((u)=>u._id !== id))
                     alert("the user deleted successfully ✅")
@@ -61,7 +61,7 @@ const Users = () => {
         }
     }
 
-    useInsertionEffect(()=>{
+    useEffect(()=>{
         fetchUsers
     } , [])
   return (

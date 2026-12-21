@@ -7,7 +7,7 @@ import orderRouter from "./routes/orderRoutes.js"
 import productRouter from "./routes/productRoute.js"
 import cartRouter from "./routes/cartRoutes.js"
 import adminRouter from './routes/adminRoutes.js'
-
+import notificationsRoutes from "./routes/notificationsRoutes.js"
 const app = express()
 
 const PORT = 4000
@@ -22,6 +22,8 @@ app.use("/api/order" , orderRouter)
 app.use("/api/product" , productRouter)
 app.use("/api/cart" , cartRouter)
 app.use("/api/admin" , adminRouter)
+app.use("/api/users" , userRouter)
+app.use("/api/notifications" , notificationsRoutes)
 
 
 app.get("/" , (req ,res)=>{

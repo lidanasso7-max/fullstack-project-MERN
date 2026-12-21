@@ -19,8 +19,9 @@ export const Cart = () => {
   const total = getTotalCartAmount();
 
   const cartProducts = Object.keys(cartItems).map((id) => {
-    const product = all_products.find((p) => p._id === id);
-    return product ? { ...product, quantity: cartItems[id] } : null;
+    const product = all_products.find((p) => p._id.toString() === id.toString());
+    if(!product) return null
+    return   { ...product, quantity: cartItems[id] };
   }).filter(Boolean);
 
   return (

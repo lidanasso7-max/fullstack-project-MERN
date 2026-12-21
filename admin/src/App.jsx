@@ -7,6 +7,7 @@ import AdminLogin from "./components/AdminLogin";
 import { Navigate, Route, Routes } from "react-router-dom";
 import {Toaster} from 'react-hot-toast'
 import Users from "./components/Users";
+import Notifications from "./components/Notifications";
 
 
 const App = () => {
@@ -52,6 +53,15 @@ const App = () => {
           element={
             <ProtectedRoute>
               <Users />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/notifications"
+          element={
+            <ProtectedRoute>
+              <Notifications />
             </ProtectedRoute>
           }
         />

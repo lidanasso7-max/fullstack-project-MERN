@@ -1,5 +1,6 @@
 import orderModel from "../models/orderModel.js";
 import userModel from "../models/userModel.js";
+import notificationsModel from "../models/notificationsModel.js"
 import { Stripe } from "stripe";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -65,6 +66,12 @@ const verifyOrder = async (req, res) => {
   try {
     if (success === "true") {
       await orderModel.findByIdAndUpdate(orderId, { payment: true });
+      const order = await orderModel.findById(orderId).populate("userId" , "name email")
+      await notificationsModel.create({
+        message:`the order number ${orderId} paied successfully from the user ${order?.userId?.name || "unknown"}`,
+        orderId:order._id,
+        user:order?.userId.name || "unknown"
+      })
       res.json({ success: true, message: "paid" });
     } else {
       await orderModel.findByIdAndDelete(orderId);

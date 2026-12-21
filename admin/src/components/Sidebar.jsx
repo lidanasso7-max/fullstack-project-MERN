@@ -1,7 +1,7 @@
 import React from 'react'
 import {NavLink , useNavigate} from 'react-router-dom'
 import { useState } from 'react'
-import { PlusCircle , List , ClipboardCheck , Menu , X , LogOut, Icon, Users } from 'lucide-react'
+import { PlusCircle , List , ClipboardCheck , Menu , X , LogOut, Users, Bell } from 'lucide-react'
 
 const Sidebar = () => {
     const [isOpen , setIsOpen] = useState(true)
@@ -11,6 +11,7 @@ const Sidebar = () => {
         {to : "/admin/list" , label:"Products List", Icon :List},
         {to : "/admin/orders" , label:"Clients Requests", Icon :ClipboardCheck},
         {to : "/admin/users" , label:"Users", Icon :Users},
+        {to : "/admin/notifications" , label:"notifications", Icon :Bell},
 
     ]
 
