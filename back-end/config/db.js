@@ -10,12 +10,21 @@ if (!cached) {
 }
 
 const connectDB = async () => {
-  if (mongoose.connection.readyState >= 1) {
+  if (mongoose.connection.readyState === 1) {
     return mongoose.connection
   }
 
-  if (cached.conn) {
-    return cached.conn
+  if (mongoose.connection.readyState === 2 && cached.promise) {
+    return cached.promise
+  }
+
+  if (cached.promise) {
+    cached.conn = null
+    cached.promise = null
+  }
+
+  if (!process.env.MONGO_URI) {
+    throw new Error("MONGO_URI must be configured.")
   }
 
   if (!cached.promise) {

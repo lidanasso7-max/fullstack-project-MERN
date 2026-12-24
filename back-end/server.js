@@ -19,6 +19,15 @@ app.use(express.json())
 
 
 app.use(cors())
+app.use("/api", async (_req, res, next) => {
+    try {
+        await connectDB()
+        next()
+    } catch (err) {
+        console.error("Database connection unavailable:", err.message)
+        return res.status(503).json({ success: false, message: "The database is currently unavailable." })
+    }
+})
 app.use("/images" ,express.static(uploadsDirectory))
 app.use("/api/user" , userRouter)
 app.use("/api/order" , orderRouter)
@@ -33,15 +42,17 @@ app.get("/" , (req ,res)=>{
     res.send("E-commerce API is running.")
 })
 
-const startServer = async () => {
-    await connectDB()
-    if (!process.env.VERCEL) {
-        app.listen(PORT, () => {
-            console.log(`Server listening on port ${PORT}.`)
+if (!process.env.VERCEL) {
+    connectDB()
+        .then(() => {
+            app.listen(PORT, () => {
+                console.log(`Server listening on port ${PORT}.`)
+            })
         })
-    }
+        .catch((err) => {
+            console.error("MongoDB connection failed:", err.message)
+            process.exit(1)
+        })
 }
-
-startServer()
 
 export default app

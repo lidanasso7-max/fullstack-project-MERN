@@ -5,7 +5,6 @@ import toast from "react-hot-toast";
 import { API_URL } from "../config/api";
 
 const Orders = () => {
-  const API_URL = "http://localhost:4000";
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
