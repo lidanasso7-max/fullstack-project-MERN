@@ -1,4 +1,3 @@
-import React from 'react'
 import {NavLink , useNavigate} from 'react-router-dom'
 import { useState } from 'react'
 import { PlusCircle , List , ClipboardCheck , Menu , X , LogOut, Users, Bell } from 'lucide-react'
@@ -8,10 +7,10 @@ const Sidebar = () => {
     const navigate = useNavigate()
     const menuItems = [
         {to : "/admin/add" , label:"Add a product", Icon :PlusCircle},
-        {to : "/admin/list" , label:"Products List", Icon :List},
-        {to : "/admin/orders" , label:"Clients Requests", Icon :ClipboardCheck},
+        {to : "/admin/list" , label:"Products", Icon :List},
+        {to : "/admin/orders" , label:"Orders", Icon :ClipboardCheck},
         {to : "/admin/users" , label:"Users", Icon :Users},
-        {to : "/admin/notifications" , label:"notifications", Icon :Bell},
+        {to : "/admin/notifications" , label:"Notifications", Icon :Bell},
 
     ]
 
@@ -25,7 +24,7 @@ const Sidebar = () => {
         {isOpen?<X className='w-5 h-5 cursor-pointer'/> : <Menu className='w-5 h-5 cursor-pointer'/>}
     </button>
 
-    <aside className={`fixed  top-0 left-0 h-full w-64 bg-linear-to-b from-indigo-900 via-purple-900 to-pink-900 text-white shadow-lg z-40 transform transition-transform duration-300 ${isOpen?"translate-x-0" : "hidden"} md:translate-x-0`}>
+    <aside className={`fixed top-0 left-0 h-full w-64 bg-linear-to-b from-indigo-900 via-purple-900 to-pink-900 text-white shadow-lg z-40 transform transition-transform duration-300 ${isOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}>
         <div className='flex flex-col h-full justify-between py-10 px-6'>
             <div className='space-y-6 mt-7'>
                 <h2 className='text-2xl font-bold text-center mb-6'>
@@ -43,7 +42,7 @@ const Sidebar = () => {
 
             <button onClick={handleLogout} className='flex items-center gap-2 justify-center mt-6 w-full px-4 py-3 bg-red-600 rounded-xl hover:bg-red-700 cursor-pointer'>
                 <LogOut className='w-5 h-5'/>
-                <span className='font-semibold'> Log out</span>
+                <span className='font-semibold'>Sign out</span>
             </button>
         </div>
     </aside>

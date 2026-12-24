@@ -10,4 +10,4 @@ const notificationsSchema = new mongoose.Schema({
 
 const notificationsModel = mongoose.models.notification || mongoose.model("notification" ,notificationsSchema )
 
-export default notificationsSchema
+export default notificationsModel

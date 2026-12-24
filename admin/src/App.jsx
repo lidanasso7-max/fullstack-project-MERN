@@ -2,19 +2,24 @@ import Add from "./components/Add";
 import List from "./components/List";
 import Orders from "./components/Orders";
 import Sidebar from "./components/Sidebar";
-import ProtectedRoute from "./components/protectedRoute";
+import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLogin from "./components/AdminLogin";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import {Toaster} from 'react-hot-toast'
 import Users from "./components/Users";
 import Notifications from "./components/Notifications";
 
 
 const App = () => {
+  const location = useLocation();
+  const showSidebar =
+    Boolean(localStorage.getItem("adminToken")) &&
+    location.pathname !== "/admin/login";
+
   return (
     <>
       <Toaster/>
-      <Sidebar />
+      {showSidebar && <Sidebar />}
       <Routes>
 
         <Route path="/" element={<Navigate to="/admin/login" replace />} />

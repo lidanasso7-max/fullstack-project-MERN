@@ -1,12 +1,13 @@
 import express from 'express'
+import adminAuth from "../middleware/adminAuth.js"
 
-import { getAllNotifications , dleteNotification , clearAllNotifications , markAsRead } from '../controllers/notificationController'
+import { getAllNotifications, deleteNotification, clearAllNotifications, markAsRead } from '../controllers/notificationsController.js'
 
 const router = express.Router()
 
-router.get("/list" , getAllNotifications)
-router.delete("/delete:id" , dleteNotification)
-router.delete("/clear" , clearAllNotifications)
-router.patch("/read/:id" , markAsRead)
+router.get("/list" , adminAuth, getAllNotifications)
+router.delete("/delete/:id" , adminAuth, deleteNotification)
+router.delete("/clear" , adminAuth, clearAllNotifications)
+router.patch("/read/:id" , adminAuth, markAsRead)
 
 export default router

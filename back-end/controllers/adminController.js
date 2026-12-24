@@ -7,22 +7,23 @@ export const adminLogin = async(req ,res)=>{
         const {email , password} = req.body
         const user = await userModel.findOne({email})
         if(!user){
-            return res.status(404).json({message:"User Not Found"})
+            return res.status(404).json({success:false, message:"Invalid email or password."})
         }
         if(user.role !=="admin"){
-            return res.status(403).json({message:"Not an Admin"})
+            return res.status(403).json({success:false, message:"You do not have permission to access the admin panel."})
         }
         const isMatch = await bcrypt.compare(password , user.password)
         if(!isMatch){
-            return res.status(400).json({message:"invalid password"})
+            return res.status(400).json({success:false, message:"Invalid email or password."})
         }
 
-        const token = jwt.sign({id:user._id , isAdmin:user.isAdmin} , process.env.JWT_SECRET , {expiresIn:"1d"})
+        const token = jwt.sign({id:user._id , isAdmin:user.role} , process.env.JWT_SECRET , {expiresIn:"1d"})
         res.json({
-            success:true , token , user:{name : user ,  email :user.email}
+            success:true , token , user:{name : user.name ,  email :user.email}
         })
     }catch(err){
-        res.status(500).json({message : err.message})
+        console.error("Failed to sign in to the admin panel:", err)
+        res.status(500).json({success:false, message:"Unable to sign in right now. Please try again."})
     }
 }
 

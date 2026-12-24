@@ -1,4 +1,3 @@
-import React from "react";
 import { useState } from "react";
 import axios from "axios";
 
@@ -7,6 +6,7 @@ const Add = () => {
   const url = "http://localhost:4000"; // the server address :
 
   const [image, setImage] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
   const [data, setData] = useState({
     name: "",
     description : "",
@@ -26,8 +26,11 @@ const Add = () => {
   };
 
   const onSubmitHandler = async (event) => {
-    
     event.preventDefault();
+    if (!image) {
+      alert("Please choose a product image.");
+      return;
+    }
 
     const formData = new FormData();
 
@@ -35,40 +38,44 @@ const Add = () => {
     formData.append("description", data.description);
     formData.append("category", data.category);
     formData.append("price", Number(data.price));
-    if (image) formData.append("image", image);
+    formData.append("image", image);
 
+    setSubmitting(true);
     try {
-      
-      const res = await axios.post(`${url}/api/product/add`, formData);
+      const res = await axios.post(`${url}/api/product/add`, formData, {
+        headers: { token: localStorage.getItem("adminToken") },
+      });
 
       if (res.data.success) {
         setData({ name: "", description: "", price: "", category: "Men" });
         setImage(null);
-        alert("the product added successfully ✅");
+        alert("Product added successfully.");
       } else {
-        alert(res.data.message || "Unable to add product");
+        alert(res.data.message || "Unable to add the product. Please try again.");
       }
     } catch (err) {
-      console.log(err);
-      alert(err.response?.data?.message || "Error happened while adding the product");
+      console.error("Failed to add product:", err);
+      alert(err.response?.data?.message || "Unable to add the product. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
     <section
-      className="relative w-full min-h-screen bg-linear-to-r
+      className="relative w-full md:ml-64 md:w-[calc(100%_-_16rem)] min-h-screen bg-linear-to-r
     from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10"
     >
       <form onSubmit={onSubmitHandler}>
-        <div className="relative z-10 max-w-3xl mx-auto bg-white/10 backdrop-blur-md p-10 rounded-3xl shadow-xl">
+        <div className="flex flex-col items-start z-10 max-w-2xl mx-auto bg-white/10 backdrop-blur-md p-10 rounded-3xl shadow-xl">
           <h2 className="text-3xl font-bold mb-6 text-center">
-            adding new product
+            Add a product
           </h2>
           <div className="space-y-4">
             <input
               type="text"
               name="name"
-              placeholder="product Name"
+              placeholder="Product name"
               value={data.name}
               onChange={onChangeHandler}
               required
@@ -77,7 +84,7 @@ const Add = () => {
             <input
               type="text"
               name="description"
-              placeholder="product description"
+              placeholder="Product description"
               value={data.description}
               onChange={onChangeHandler}
               required
@@ -86,7 +93,7 @@ const Add = () => {
             <input
               type="number"
               name="price"
-              placeholder="price"
+              placeholder="Price"
               value={data.price}
               onChange={onChangeHandler}
               min="0"
@@ -102,6 +109,7 @@ const Add = () => {
               <option>Men</option>
               <option>Women</option>
               <option>Kids</option>
+              <option>Unisex</option>
               <option>Electronics</option>
               <option>Cosmetics</option>
             </select>
@@ -113,18 +121,20 @@ const Add = () => {
               required
               className="w-full text-white"
             />{" "}
-            Add Image
+            <span className="text-sm text-gray-200">Product image</span>
             {image && (
               <img
                 src={URL.createObjectURL(image)}
+                alt="Selected product preview"
                 className="w-full h-64 object-cover rounded-2xl mt-2 "
               />
             )}
             <button
               type="submit"
-              className="w-full bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 px-6 py-3 rounded-2xl font-semibold hover:opacity-90 transition-all text-white shadow-lg mt-4"
+              disabled={submitting}
+              className="w-full bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 px-6 py-3 rounded-2xl font-semibold hover:opacity-90 transition-all text-white shadow-lg mt-4 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Adding product
+              {submitting ? "Adding product..." : "Add product"}
             </button>
           </div>
         </div>

@@ -1,14 +1,14 @@
-import { all_products } from "../assets/data";
 import { ShoppingBag } from "lucide-react";
-import { ShopContext } from "../context/ShopContext";
+import { ShopContext } from "../context/ShopContext.js";
 import { useContext, useState, useEffect } from "react";
+import productImageUrl from "../utils/productImageUrl.js";
 
 export const Offer = () => {
-  const { addToCart } = useContext(ShopContext);
+  const { addToCart, all_products, url } = useContext(ShopContext);
 
   const [timeLeft, setTimeLeft] = useState({});
 
-  const [products, setProducts] = useState(all_products.slice(0, 12)); // Index 0 to 12
+  const products = all_products.slice(0, 12);
 
   useEffect(() => {
     const targetDate = new Date();
@@ -35,12 +35,11 @@ export const Offer = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto text-center">
         <h2 className="text-4xl sm:text-5xl font-extrabold mb-6">
-          our modern shop
+          Featured products
         </h2>
 
         <p className="text-gray-300 mb-12 text-lg sm:text-xl">
-          Discover the latest products and take advantage of discounts before
-          it's too late
+          Explore our latest arrivals and find something you'll love.
         </p>
 
         <div className="flex justify-center items-center gap-6 mb-16 text-center">
@@ -68,8 +67,9 @@ export const Offer = () => {
             >
               <div className="relative w-full h-64 flex items-center justify-center bg-linear-to-b from-purple-800/40  to-transparent">
                 <img
-                  src={product.image}
-                  className="object-contain w-64 h-65 hover:scale-110 transition-transform duration-500"
+                  src={productImageUrl(url, product.image)}
+                  alt={product.name}
+                  className="object-contain w-64 h-64 hover:scale-110 transition-transform duration-500"
                 />
               </div>
 
@@ -92,7 +92,7 @@ export const Offer = () => {
                     className=" p-3 cursor-pointer hover:scale-105 flex items-center gap-2 bg-linear-to-r from-indigo-500 via-purple-600 to-pink-700 rounded-xl font-semibold hover:opacity-90 transition-all text-white shadow-lg"
                   >
                     <ShoppingBag className="w-5 h-5" />
-                    Add
+                    Add to cart
                   </button>
                 </div>
               </div>

@@ -1,4 +1,3 @@
-import React from "react";
 import { useState, useEffect } from "react";
 import { Rocket, Menu, X } from "lucide-react";
 import { MenuItems } from "./MenuItems";
@@ -22,7 +21,7 @@ export const Header = () => {
 
   return (
     <>
-      <header className="hidden h-16 md:flex items-center justify-between px-10 py-4 w-full fixed top-0 left-0 bg-linear-to-r from-indigo-800 via-pruple-800 to-pink-800 backdrop:blur-md shadow-xl z-50">
+      <header className="hidden h-16 md:flex items-center justify-between px-10 py-4 w-full fixed top-0 left-0 bg-linear-to-r from-indigo-800 via-purple-800 to-pink-800 backdrop-blur-md shadow-xl z-50">
         <div className="gap-4 md:flex items-center gap-x-5">
           <Rocket className="w-8 h-8 text-cyan-400 animate-pulse" />
           <h1 className="text-white font-bold text-xl tracking-widest">
@@ -34,23 +33,33 @@ export const Header = () => {
         </div>
       </header>
 
-      <header className="md:hidden h-12 flex justify-between items-center px-4 w-full fixed top-0 left-0 bg-linear-to-r from-indigo-900 via-purple-900 to-purple-900 backdrop:blur-md shadow-xl z-50">
+      <header className="md:hidden h-12 flex justify-between items-center px-4 w-full fixed top-0 left-0 bg-linear-to-r from-indigo-900 via-purple-900 to-purple-900 backdrop-blur-md shadow-xl z-50">
         <div className="flex items-center gap-2">
           <Rocket className="w-8 h-8 text-cyan-400 animate-pulse" />
           <h1 className="text-white font-bold text-xl tracking-widest">
             New-Shop
           </h1>
         </div>
-        <button onClick={()=>setSidebarOpen((prev)=>!prev)} className="text-white p-2 rounded-lg shadow-lg hover:scale-105 transition-transform">
+        <button
+          type="button"
+          aria-label={sidebarOpen ? "Close navigation menu" : "Open navigation menu"}
+          onClick={()=>setSidebarOpen((prev)=>!prev)}
+          className="text-white p-2 rounded-lg shadow-lg hover:scale-105 transition-transform"
+        >
           <Menu className="w-8 h-8 cursor-pointer"/>
         </button>
       </header>
 
       {/* sidebar mobile */}
-      <aside className={`fixed top-12 right-0 h-full w-72 bg-linear-to-b from-indigo-900 to-pink-900 shadow-2xl backdrop:blur-md transform transition-transform duration-500 z-40 ${sidebarOpen ? "translate-x-0" : "translate-x-full"}`}>
+      <aside className={`fixed top-12 right-0 h-full w-72 bg-linear-to-b from-indigo-900 to-pink-900 shadow-2xl backdrop-blur-md transform transition-transform duration-500 z-40 ${sidebarOpen ? "translate-x-0" : "translate-x-full"}`}>
         
         <div className="flex justify-end p-4">
-          <button onClick={()=>setSidebarOpen(false)} className="text-white p-3 hover:bg-white/20 rounded-lg duration-300">
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={()=>setSidebarOpen(false)}
+            className="text-white p-3 hover:bg-white/20 rounded-lg duration-300"
+          >
             <X className="w-7 h-7"/>
           </button>
         </div>
@@ -63,7 +72,7 @@ export const Header = () => {
 
       {
         sidebarOpen && (
-          <div className="sm:hidden fixed inset-0 bg-black/60 backdrop:blur-sm z-30" onClick={()=>setSidebarOpen(false)}>
+          <div className="sm:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-30" onClick={()=>setSidebarOpen(false)}>
 
           </div>
         )

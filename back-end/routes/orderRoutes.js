@@ -1,13 +1,15 @@
 import express from "express" 
-import { placeOrder, verifyOrder, userOrders, listOrders, updateStatus } from "../controllers/orderController.js"
+import { placeOrder, verifyOrder, cancelOrder, userOrders, listOrders, updateStatus } from "../controllers/orderController.js"
 import authMiddleware from "../middleware/auth.js"
+import adminAuth from "../middleware/adminAuth.js"
 
 const orderRouter = express.Router()
 
 orderRouter.post("/place" , authMiddleware, placeOrder)
 orderRouter.post("/verify" ,authMiddleware, verifyOrder)
+orderRouter.post("/cancel" , authMiddleware, cancelOrder)
 orderRouter.post("/userorders" ,authMiddleware, userOrders)
-orderRouter.get("/list" ,authMiddleware, listOrders)
-orderRouter.post("/status" ,authMiddleware, updateStatus)
+orderRouter.get("/list" ,adminAuth, listOrders)
+orderRouter.post("/status" ,adminAuth, updateStatus)
 
 export default orderRouter

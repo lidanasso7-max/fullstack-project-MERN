@@ -2,6 +2,7 @@ import express from "express"
 import cors from "cors"
 import connectDB from "./config/db.js"
 import 'dotenv/config.js'
+import { fileURLToPath } from "node:url"
 import userRouter from "./routes/userRoutes.js"
 import orderRouter from "./routes/orderRoutes.js"
 import productRouter from "./routes/productRoute.js"
@@ -11,12 +12,13 @@ import notificationsRoutes from "./routes/notificationsRoutes.js"
 const app = express()
 
 const PORT = 4000
+const uploadsDirectory = fileURLToPath(new URL("./uploads/", import.meta.url))
 
 app.use(express.json())
 
 
 app.use(cors())
-app.use("/images" ,express.static("uploads"))
+app.use("/images" ,express.static(uploadsDirectory))
 app.use("/api/user" , userRouter)
 app.use("/api/order" , orderRouter)
 app.use("/api/product" , productRouter)
@@ -27,10 +29,14 @@ app.use("/api/notifications" , notificationsRoutes)
 
 
 app.get("/" , (req ,res)=>{
-    res.send("API working")
+    res.send("E-commerce API is running.")
 })
 
-app.listen(PORT , async()=>{
-    connectDB()
-    console.log(`server is runing ${PORT}`)
-})
+const startServer = async () => {
+    await connectDB()
+    app.listen(PORT, () => {
+        console.log(`Server listening on port ${PORT}.`)
+    })
+}
+
+startServer()

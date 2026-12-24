@@ -1,12 +1,12 @@
 import { useState , useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ShopContext } from '../context/ShopContext'
+import { ShopContext } from '../context/ShopContext.js'
 import axios from 'axios'
 
 export const LogIn = () => {
   const navigate = useNavigate()
-  const [state , setState] = useState("login")
   const {url , setToken} = useContext(ShopContext)
+  const [error, setError] = useState("");
   const [formData , setFormData] = useState({
     email:"",
     password:""
@@ -20,23 +20,18 @@ export const LogIn = () => {
 
   const onLogin=async (event)=>{
     event.preventDefault()
-    let newUrl = url
-    if(state==='login'){
-      newUrl +="/api/user/login"
-    }else{
-      newUrl+="/api/user/register"
-    }
+    setError("")
     try{
-      const res = await axios.post(newUrl , formData)
+      const res = await axios.post(`${url}/api/user/login` , formData)
       if(res.data.success){
         setToken(res.data.token)
         localStorage.setItem("token" ,res.data.token )
         navigate("/")
       }else{
-        alert(res.data.message)
+        setError(res.data.message || "Unable to sign in. Please check your credentials.")
       }
-    }catch(err){
-      alert("Error")
+    }catch(error){
+      setError(error.response?.data?.message || "Could not connect to the server. Please try again.")
     }
   }
 
@@ -46,7 +41,7 @@ export const LogIn = () => {
       
       </div>
       <div className="relative z-10 w-full max-w-md bg-white/10 backdrop-blur-md p-10 rounded-3xl shadow-2xl">
-      <h2 className="text-3xl sm:text-4xl font-extrabold mb-6 text-center">Log in</h2>
+      <h2 className="text-3xl sm:text-4xl font-extrabold mb-6 text-center">Sign in</h2>
       <form className='flex flex-col gap-6' onSubmit={onLogin}>
         <input
           type="email"
@@ -72,11 +67,12 @@ export const LogIn = () => {
         >
           Sign In
         </button> 
+        {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
       </form>
       <p className="mt-6 text-center text-gray-300">
-        you don't have an account ? {" "}
+        Don’t have an account?{" "}
         <span onClick={() => navigate("/signup")} className="text-cyan-400 font-semibold cursor-pointer hover:underline ">
-          sign up
+          Create one
         </span>
       </p>
       </div>

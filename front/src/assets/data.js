@@ -86,10 +86,14 @@ export const categories = [
     name: "Cosmetics",
     image: cosmetics,
   },
+  {
+    name: "Unisex",
+    image: men,
+  },
 ];
 
 export const all_products = [
-  // Products
+  // Women's products
   {
     _id: "1",
     name: "Elegant Striped Flutter Sleeve Overlap Collar Peplum Hem Blouse",
@@ -97,7 +101,7 @@ export const all_products = [
     price: 120.00,
     description:
       "Elevate your style with our elegant and chic blouse, featuring flutter sleeves and a peplum hem.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "2",
@@ -106,7 +110,7 @@ export const all_products = [
     price: 180.00,
     description:
       "Step into summer with our Floral Print Summer Dress, tailored for comfort and sophistication.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "3",
@@ -115,7 +119,7 @@ export const all_products = [
     price: 160.00,
     description:
       "Embrace elegance and versatility with our Women's Blazer, perfect for day to night transitions.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "4",
@@ -133,7 +137,7 @@ export const all_products = [
     price: 250.00,
     description:
       "Add flair to your wardrobe with our Skirt, crafted for the modern woman who loves contemporary fashion.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "6",
@@ -142,7 +146,7 @@ export const all_products = [
     price: 140.00,
     description:
       "Complete your look with our Handbag, designed to be both stylish and functional for everyday use.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "7",
@@ -151,7 +155,7 @@ export const all_products = [
     price: 180.00,
     description:
       "Step out in confidence with our Heels, crafted for comfort and style to elevate your every step.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "8",
@@ -160,7 +164,7 @@ export const all_products = [
     price: 150.00,
     description:
       "Stay warm and stylish with our Winter Coat, crafted for the modern woman who values both fashion and function.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "9",
@@ -169,7 +173,7 @@ export const all_products = [
     price: 280.00,
     description:
       "Make a statement with our Jumpsuit, perfect for the confident woman who loves contemporary fashion.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "10",
@@ -178,7 +182,7 @@ export const all_products = [
     price: 180.00,
     description:
       "Complete your look with our Women's Scarf, designed to add a touch of elegance to any outfit.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "11",
@@ -187,7 +191,7 @@ export const all_products = [
     price: 80.00,
     description:
       "Step out in style with our Women's Pumps, crafted for both comfort and sophistication.",
-    category: "Men",
+    category: "Women",
   },
   {
     _id: "12",
@@ -196,10 +200,10 @@ export const all_products = [
     price: 240.00,
     description:
       "Make a statement of bold elegance with our Women's Suit, perfect for those who appreciate fashion that speaks volumes.",
-    category: "Men",
+    category: "Women",
   },
 
-  // Women's Products
+  // Men's products
   {
     _id: "13",
     name: "Green Solid Zippered Full Zip Slim Fit Bomber Jacket",
@@ -207,7 +211,7 @@ export const all_products = [
     price: 180.00,
     description:
       "Discover the perfect blend of comfort and style with our Men's Jacket, designed for the contemporary man.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "14",
@@ -216,7 +220,7 @@ export const all_products = [
     price: 160.00,
     description:
       "Embrace casual charm with our Denim Shirt, tailored for the modern man who values comfort and style.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "15",
@@ -225,7 +229,7 @@ export const all_products = [
     price: 120.00,
     description:
       "Add a timeless touch to your wardrobe with our Men's Polo Shirt, crafted for style and comfort.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "16",
@@ -234,7 +238,7 @@ export const all_products = [
     price: 200.00,
     description:
       "Stay cozy and stylish with our Hooded Jacket, designed for casual comfort without compromising on style.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "17",
@@ -243,7 +247,7 @@ export const all_products = [
     price: 140.00,
     description:
       "Step into sophistication with our Formal Shirt, crafted for the gentleman who appreciates classic style.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "18",
@@ -252,7 +256,7 @@ export const all_products = [
     price: 160.00,
     description:
       "Stay comfortably stylish with our Casual Chinos, perfect for a relaxed yet polished look.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "19",
@@ -261,7 +265,7 @@ export const all_products = [
     price: 60.00,
     description:
       "Add a refined touch to your attire with our Leather Belt, crafted for both style and durability.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "20",
@@ -270,7 +274,7 @@ export const all_products = [
     price: 80.00,
     description:
       "Express yourself with our Graphic Tee, perfect for the modern man who loves casual cool.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "21",
@@ -279,7 +283,7 @@ export const all_products = [
     price: 120.00,
     description:
       "Stay on trend with our Men's Sneakers, designed for both comfort and style.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "22",
@@ -288,7 +292,7 @@ export const all_products = [
     price: 120.00,
     description:
       "Stay warm and stylish with our Men's Cardigan, designed for timeless elegance.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "23",
@@ -297,7 +301,7 @@ export const all_products = [
     price: 140.00,
     description:
       "Add versatility to your wardrobe with our Cargo Pants, perfect for a rugged yet stylish look.",
-    category: "Women",
+    category: "Men",
   },
   {
     _id: "24",
@@ -306,7 +310,7 @@ export const all_products = [
     price: 140.00,
     description:
       "Stay cool and trendy with our Kids' Denim Outfit, crafted for the young fashionista.",
-    category: "Women",
+    category: "Kids",
   },
 
   // Kids' Products
@@ -419,7 +423,7 @@ export const all_products = [
     category: "Kids",
   },
 
-  // Unisex Products
+  // Unisex products
   {
     _id: "37",
     name: "Versatile Unisex Canvas Backpack with Laptop Compartment",
@@ -427,7 +431,7 @@ export const all_products = [
     price: 65.00,
     description:
       "Stay organized on the go with our Canvas Backpack, suitable for work, school, or travel.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "38",
@@ -436,7 +440,7 @@ export const all_products = [
     price: 55.00,
     description:
       "Add a cozy layer to your wardrobe with our Crewneck Sweatshirt, perfect for any casual outing.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "39",
@@ -445,7 +449,7 @@ export const all_products = [
     price: 50.00,
     description:
       "Enjoy relaxed comfort with our Jogger Pants, featuring a drawstring waist and soft fabric.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "40",
@@ -454,7 +458,7 @@ export const all_products = [
     price: 30.00,
     description:
       "Protect your eyes in style with our Aviator Sunglasses, designed for both fashion and function.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "41",
@@ -463,7 +467,7 @@ export const all_products = [
     price: 80.00,
     description:
       "Add a timeless piece to your wardrobe with our Denim Jacket, perfect for layering year round.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "42",
@@ -472,7 +476,7 @@ export const all_products = [
     price: 60.00,
     description:
       "Stay organized and stylish with our Messenger Bag, ideal for daily commuting or travel.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "43",
@@ -481,7 +485,7 @@ export const all_products = [
     price: 45.00,
     description:
       "Complete your look with our Wool Fedora Hat, featuring a timeless design for any occasion.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "44",
@@ -490,7 +494,7 @@ export const all_products = [
     price: 25.00,
     description:
       "Update your basics with our Cotton T Shirt, crafted for comfort and everyday wear.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "45",
@@ -499,7 +503,7 @@ export const all_products = [
     price: 120.00,
     description:
       "Stay punctual and stylish with our Stainless Steel Watch, featuring a sleek design for any occasion.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "46",
@@ -508,7 +512,7 @@ export const all_products = [
     price: 20.00,
     description:
       "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "47",
@@ -517,7 +521,7 @@ export const all_products = [
     price: 20.00,
     description:
       "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
-    category: "Electronics",
+    category: "Unisex",
   },
   {
     _id: "48",
@@ -525,7 +529,7 @@ export const all_products = [
     image: product_48,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Enjoy sharp detail and vivid color with this 4K smart TV, designed for streaming and everyday viewing.",
     category: "Electronics",
   },
   {
@@ -534,7 +538,7 @@ export const all_products = [
     image: product_49,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Add bold, long-lasting color to your look with this smooth matte liquid lipstick.",
     category: "Cosmetics",
   },
   {
@@ -543,7 +547,7 @@ export const all_products = [
     image: product_50,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Keep skin hydrated and add everyday sun protection with this lightweight facial moisturizer.",
     category: "Cosmetics",
   },
   {
@@ -552,7 +556,7 @@ export const all_products = [
     image: product_51,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Even out your complexion with this lightweight BB cream, made for a natural-looking finish.",
     category: "Cosmetics",
   },
   {
@@ -561,7 +565,7 @@ export const all_products = [
     image: product_52,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Smooth and nourish dry hair with a lightweight serum enriched with argan oil.",
     category: "Cosmetics",
   },
   {
@@ -570,7 +574,7 @@ export const all_products = [
     image: product_53,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Set your base with a mineral pressed powder that leaves a soft, natural-looking finish.",
     category: "Cosmetics",
   },
   {
@@ -579,7 +583,7 @@ export const all_products = [
     image: product_54,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Blend away blemishes and dark circles with creamy, buildable coverage.",
     category: "Cosmetics",
   },
   {
@@ -588,7 +592,7 @@ export const all_products = [
     image: product_55,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Finish your makeup with a fine mist for a fresh, polished look.",
     category: "Cosmetics",
   },
   {
@@ -597,7 +601,7 @@ export const all_products = [
     image: product_56,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Keep lips soft and hydrated with a balm enriched with shea butter.",
     category: "Cosmetics",
   },
   {
@@ -606,7 +610,7 @@ export const all_products = [
     image: product_57,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Create everything from subtle daytime looks to smoky evening styles with this versatile palette.",
     category: "Cosmetics",
   },
   {
@@ -615,7 +619,7 @@ export const all_products = [
     image: product_58,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "A retinol cream designed to fit into your evening skincare routine.",
     category: "Cosmetics",
   },
   {
@@ -624,7 +628,7 @@ export const all_products = [
     image: product_59,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Enjoy sheer coverage and a natural finish with this lightweight tinted moisturizer.",
     category: "Cosmetics",
   },
   {
@@ -633,7 +637,7 @@ export const all_products = [
     image: product_60,
     price: 20.00,
     description:
-      "Top off your casual look with our Baseball Cap, featuring an embroidered logo and adjustable fit.",
+      "Define your eyes with a fine-tip liquid liner for precise application.",
     category: "Cosmetics",
   },
 ];

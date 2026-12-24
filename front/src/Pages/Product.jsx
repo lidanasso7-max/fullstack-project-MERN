@@ -1,8 +1,8 @@
-import React from "react";
 import { useParams } from "react-router-dom";
 import { useState, useContext } from "react";
-import { ShopContext } from "../context/ShopContext";
-import { Minus, Plus,  } from "lucide-react";
+import { ShopContext } from "../context/ShopContext.js";
+import { Minus, Plus } from "lucide-react";
+import productImageUrl from "../utils/productImageUrl.js";
 
 export const Product = () => {
   const { addToCart, all_products , url} = useContext(ShopContext);
@@ -16,14 +16,19 @@ export const Product = () => {
   if (!product) {
     return (
       <section className="min-h-screen flex items-center justify-center text-white bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900">
-        <p className="text-2xl font-bold">the product doesn't exist</p>
+        <p className="text-2xl font-bold">This product could not be found.</p>
       </section>
     );
   }
-  const handleAddToCart = () => {
-    addToCart(product._id, quantity);
+  const handleAddToCart = async () => {
+    const added = await addToCart(product._id, quantity, {
+      color: selectedColor,
+      size: selectedSize,
+    });
+    if (!added) return;
+
     alert(
-      `it have been added ${quantity} items of the ${product.name} to the cart !`,
+      `${product.name} added to your cart (${quantity} ${quantity === 1 ? "item" : "items"}).`,
     );
   };
 
@@ -31,22 +36,24 @@ export const Product = () => {
     <section className="relative w-full min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10">
       <div className="max-w-6xl mx-auto bg-white/10 backdrop-blur-md rounded-3xl p-10 flex flex-col md:flex-row gap-10 shadow-2xl">
         <div className="md:w-1/2 flex items-center justify-center bg-white/5 rounded-3xl p-6">
-          <img alt={product.name} src={url + "/images/" +product.image} className="w-64 h-64 rounded-2xl" />
+          <img alt={product.name} src={productImageUrl(url, product.image)} className="w-64 h-64 rounded-2xl object-contain" />
         </div>
         <div className="flex-1 flex flex-col gap-6">
           <h2 className="text-4xl font-extrabold">{product.name}</h2>
           <p className="text-gray-300 text-lg">{product.description}</p>
           <p className="text-cyan-400 text-3xl font-bold">${product.price}</p>
           <p className="text-gray-200 text-lg">
-            {" "}
-            category : {product.category}
+            Category: {product.category}
           </p>
           <div className="">
-            <h4 className="font-semibold mb-2">Color : </h4>
+            <h4 className="font-semibold mb-2">Color</h4>
             <div className="flex gap-4">
               {["Red", "Blue", "Green", "Black", "White"].map((color) => (
                 <button
                   key={color}
+                  type="button"
+                  aria-label={`Select ${color} color`}
+                  aria-pressed={selectedColor === color}
                   onClick={() => {
                     setSelectedColor(color);
                   }}
@@ -61,11 +68,14 @@ export const Product = () => {
             </div>
           </div>
           <div>
-            <h4 className="font-semibold mb-2 ">Size : </h4>
+            <h4 className="font-semibold mb-2">Size</h4>
             <div className="flex gap-4">
-              {["s", "M", "L", "XL"].map((size) => (
+              {["S", "M", "L", "XL"].map((size) => (
                 <button
                   key={size}
+                  type="button"
+                  aria-label={`Select size ${size}`}
+                  aria-pressed={selectedSize === size}
                   onClick={() => setSelectedSize(size)}
                   className={`px-4 py-2 rounded-xl border-2 cursor-pointer border-white transition-all ${selectedSize === size ? "bg-cyan-400 text-black scale-105" : "border-none hover:outline"}`}
                 >

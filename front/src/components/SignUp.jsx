@@ -1,12 +1,12 @@
 import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { ShopContext } from "../context/ShopContext";
+import { ShopContext } from "../context/ShopContext.js";
 import axios from "axios";
 
 export const SignUp = () => {
   const navigate = useNavigate()
-  const [state, setstate] = useState("register");
   const {url , setToken} = useContext(ShopContext)
+  const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,26 +23,21 @@ export const SignUp = () => {
     const onSignUp =async (event)=>{
       event.preventDefault()
       if(formData.password !== formData.confirmPassword){
-        alert("the password doesn't match")
+        setError("The passwords do not match")
         return
       }
-      let newUrl = url
-      if(state==='login'){
-        newUrl +="/api/user/login"
-      }else{
-        newUrl+="/api/user/register"
-      }
+      setError("")
       try{
-        const res = await axios.post(newUrl , formData)
+        const res = await axios.post(`${url}/api/user/register` , formData)
         if(res.data.success){
           setToken(res.data.token)
           localStorage.setItem("token" ,res.data.token )
           navigate("/")
         }else{
-          alert(res.data.message)
+          setError(res.data.message || "Unable to create your account. Please try again.")
         }
-      }catch(err){
-        alert("Error")
+      }catch(error){
+        setError(error.response?.data?.message || "Could not connect to the server. Please try again.")
       }
     }
   return (
@@ -84,7 +79,7 @@ export const SignUp = () => {
           type="password"
           name="confirmPassword"
           onChange={onChangeHandler}
-          placeholder="confirm Password"
+          placeholder="Confirm password"
           value={formData.confirmPassword}
           required
           className="w-full bg-white/15 text-white placeholder-gray-300 px-4 py-3 mb-3 rounded-xl outline-none focus:ring-2 focus:ring-cyan-400"
@@ -95,11 +90,12 @@ export const SignUp = () => {
         >
           Sign Up
         </button> 
+        {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
       </form>
       <p className="mt-6 text-center text-gray-300">
-        do you have an accout {" "}
+        Already have an account?{" "}
         <span onClick={()=> navigate("/login")} className="text-cyan-400 font-semibold cursor-pointer hover:underline ">
-          sign in
+          Sign in
         </span>
       </p>
       </div>

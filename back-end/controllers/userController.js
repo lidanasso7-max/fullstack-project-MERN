@@ -10,21 +10,21 @@ const loginUser = async (req, res) => {
     const user = await userModel.findOne({ email });
 
     if (!user) {
-      return res.json({ success: false, message: "user doesn't exist" });
+      return res.json({ success: false, message: "Invalid email or password." });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
-      return res.json({ success: false, message: "Invalid credntials" });
+      return res.json({ success: false, message: "Invalid email or password." });
     }
 
     const token = createToken(user._id);
 
     res.json({ success: true, token });
   } catch (err) {
-    console.log(err);
-    res.json({ success: false, message: "Error" });
+    console.error("Failed to sign in:", err);
+    res.json({ success: false, message: "Unable to sign in. Please try again." });
   }
 };
 
@@ -40,13 +40,13 @@ const registerUser = async (req, res) => {
     const exist = await userModel.findOne({ email });
 
     if (exist) {
-      return res.json({ success: false, message: "user already exists" });
+      return res.json({ success: false, message: "An account with this email already exists." });
     }
 
     if (!validator.isEmail(email)) {
       return res.json({
         success: false,
-        message: "pleaser enter a valid email",
+        message: "Please enter a valid email address.",
       });
     }
 
@@ -66,8 +66,8 @@ const registerUser = async (req, res) => {
 
   } catch (err) {
 
-    console.log(err);
-    res.json({ success: false, message:err.message });
+    console.error("Failed to create account:", err);
+    res.json({ success: false, message: "Unable to create your account. Please try again." });
     
   }
 };
@@ -75,12 +75,25 @@ const registerUser = async (req, res) => {
 export const getAllUsers = async(req ,res)=>{
   try{
     const users = await userModel.find().select("-password")
-    res.json({success:false , message:"Error"})
+    res.json({success:true , data:users})
   }catch(err){
-    console.log(err)
-    res.json({success:false , message :"Error"})
+    console.error("Failed to load users:", err)
+    res.status(500).json({success:false , message :"Unable to load users"})
   }
 }
+
+export const getCurrentUser = async (req, res) => {
+  try {
+    const user = await userModel.findById(req.userId).select("name email role");
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found." });
+    }
+    return res.json({ success: true, data: user });
+  } catch (err) {
+    console.error("Failed to load the current user:", err);
+    return res.status(500).json({ success: false, message: "Unable to load your profile." });
+  }
+};
 
 export const deleteUser = async(req , res)=>
   {
@@ -88,12 +101,12 @@ export const deleteUser = async(req , res)=>
     const {id} = req.params
     const deletedUser = await userModel.findByIdAndDelete(id)
     if(!deletedUser){
-      return res.status(500).json({success:false , message:"Error"})
+      return res.status(404).json({success:false , message:"User not found"})
     }
-    res.json({success : true , message : ""})
+    res.json({success : true , message : "User deleted successfully."})
   }catch(err){
-    console.error(err)
-    res.json({success : false , message:"Error"})
+    console.error("Failed to delete user:", err)
+    res.status(500).json({success : false , message:"Unable to delete user. Please try again."})
   }
 }
 
@@ -106,30 +119,31 @@ export const makeAdmin = async(req , res)=>{
       {new:true}
     )
     if(!updatedUser){
-      return res.status(404).json({success:false , message:"the user not exist"})
+      return res.status(404).json({success:false , message:"User not found"})
     }
-    res.json({success :true , message:"The user has been promoted to  Admin" , data:updatedUser})
+    res.json({success :true , message:"User promoted to admin successfully." , data:{_id:updatedUser._id, role:updatedUser.role}})
   }catch(err){
-    console.error("something wrong happens while promoting the user❌",err)
-    res.status(500).json({success:false , message:"server issue"})
+    console.error("Failed to promote user:", err)
+    res.status(500).json({success:false , message:"Unable to promote user. Please try again."})
   }
 }
 
 export const demoteToUser = async(req ,res)=>{
   try {
     const {id} = req.params
-    const user = userModel.findById(id)
+    const user = await userModel.findById(id)
     if(!user){
-      return res.staus(404).json({success:flase  , message :"user Not Found"})
+      return res.status(404).json({success:false  , message :"User not found"})
     }
     if(user.role !== "admin"){
-      return res.status(400).json({success:flase , message : 'the user not admin'})
+      return res.status(400).json({success:false , message : "User is not an admin"})
     }
     user.role = "user"
     await user.save()
-    res.json({success:true , message : "the user returned admin successfully " , user})
+    res.json({success:true , message : "User demoted successfully.", data:{_id:user._id, role:user.role}})
   }catch(err){
-      res.status(500).json({success:false , message:err.message})
+      console.error("Failed to demote user:", err)
+      res.status(500).json({success:false , message:"Unable to demote user. Please try again."})
   }
 }
 

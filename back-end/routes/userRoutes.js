@@ -1,6 +1,8 @@
 import express from "express"
+import adminAuth from "../middleware/adminAuth.js"
+import authMiddleware from "../middleware/auth.js"
 
-import { loginUser, registerUser  , demoteToUser , getAllUsers , deleteUser , makeAdmin} from "../controllers/userController.js"
+import { loginUser, registerUser, getCurrentUser, demoteToUser, getAllUsers, deleteUser, makeAdmin } from "../controllers/userController.js"
 
 const userRouter = express.Router()
 
@@ -8,12 +10,14 @@ userRouter.post("/login" ,loginUser )
 
 userRouter.post("/register" , registerUser)
 
-userRouter.get("/list" , getAllUsers)
+userRouter.get("/me", authMiddleware, getCurrentUser)
 
-userRouter.delete("/delete/:id" , deleteUser)
+userRouter.get("/list" , adminAuth, getAllUsers)
 
-userRouter.put("/make-admin/:id" , makeAdmin)
+userRouter.delete("/delete/:id" , adminAuth, deleteUser)
 
-userRouter.put("/demote/:id" , demoteToUser)
+userRouter.put("/make-admin/:id" , adminAuth, makeAdmin)
+
+userRouter.put("/demote/:id" , adminAuth, demoteToUser)
 
 export default userRouter

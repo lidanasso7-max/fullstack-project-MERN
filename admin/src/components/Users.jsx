@@ -1,4 +1,3 @@
-import React from 'react'
 import { useEffect , useState } from 'react'
 import {Trash2 , Shield , User } from 'lucide-react'
 import axios from 'axios'
@@ -10,83 +9,102 @@ const Users = () => {
 
     const demoteToUser = async(id)=>{
         try{
-            await axios.put(`${url}/api/users/demote/${id}`)
+            const {data} = await axios.put(
+                `${url}/api/users/demote/${id}`,
+                {},
+                {headers:{token:localStorage.getItem("adminToken")}}
+            )
+            if(!data.success){
+                throw new Error(data.message || "Unable to demote this user")
+            }
             setUsers((prev)=>prev.map((u)=>(u._id===id ? {...u,role:"user"} : u)))
-            alert("the user returned to normal user successfully ✅")
+            alert("User demoted successfully.");
         
         }catch(err){
-            console.log("something wrong while demote the user to normal ❌" , err)
-            alert("something wrong happens while demote the role of the user")
+            console.error("Failed to demote user:", err)
+            alert(err.response?.data?.message || err.message || "Unable to demote the user. Please try again.")
         }
     }
 
     const promoteToAdmin = async(id)=>{
         try{
-            await axios.put(`${url}/api/users/make-admin/${id}`)
-            setUsers((prev)=>prev.map((u)=>(u._id ===id ? {...u,role:"admin"} : u)))
-        } catch(err){
-            console.log("something wrong while promoting the user to admin ❌", err)
-            alert("something wrong happens while changing the role of the user")
-        }
-    }
-
-    const fetchUsers = async()=>{
-        try{
-            const res = await axios.get(`${url}/api/users/list`)
-            if(res.data && res.data.success){
-                setUsers(res.data.data || [])
-            }else{
-                setUsers([])
+            const {data} = await axios.put(
+                `${url}/api/users/make-admin/${id}`,
+                {},
+                {headers:{token:localStorage.getItem("adminToken")}}
+            )
+            if(!data.success){
+                throw new Error(data.message || "Unable to promote this user")
             }
-        }catch(err){
-            setusers([])
-        }finally{
-            setLoading(false)
+            setUsers((prev)=>prev.map((u)=>(u._id ===id ? {...u,role:"admin"} : u)))
+            alert("User promoted to admin successfully.");
+        } catch(err){
+            console.error("Failed to promote user:", err)
+            alert(err.response?.data?.message || err.message || "Unable to promote the user. Please try again.")
         }
     }
 
     const deleteUser = async(id)=>{
-        if(!window.confirm("are you sure you want to delte that user?")) return;
+        if(!window.confirm("Are you sure you want to delete this user?")) return;
             try{
-                const res = await axios.delete(`${url}/api/users/delete/${id}`)
+                const res = await axios.delete(`${url}/api/users/delete/${id}`, {
+                    headers: { token: localStorage.getItem("adminToken") }
+                })
                 if(res.data && res.data.success){
-                    setusers((prev)=> prev.filter((u)=>u._id !== id))
-                    alert("the user deleted successfully ✅")
+                    setUsers((prev)=> prev.filter((u)=>u._id !== id))
+                    alert("User deleted successfully.");
                 }else{
-                    alert("the user didn't deleted , check the server ⚠️")
+                    alert("Unable to delete the user. Please try again.");
                 }
         }catch(err){
-            console.error("something wrong with deleting ❌" , err)
-            alert("deletign failed")
+            console.error("Failed to delete user:", err)
+            alert(err.response?.data?.message || "Unable to delete the user. Please try again.");
         }
     }
 
-    useEffect(()=>{
-        fetchUsers
-    } , [])
+    useEffect(() => {
+      let active = true;
+      const loadUsers = async () => {
+        try {
+          const res = await axios.get(`${url}/api/users/list`, {
+            headers: { token: localStorage.getItem("adminToken") }
+          });
+          if (active) setUsers(res.data?.success ? res.data.data || [] : []);
+        } catch (err) {
+          console.error("Failed to load users:", err);
+          if (active) setUsers([]);
+        } finally {
+          if (active) setLoading(false);
+        }
+      };
+      loadUsers();
+      return () => {
+        active = false;
+      };
+    }, [url]);
   return (
-    <section className='md:ml-64 min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10'>
+    <section className='md:ml-64 md:w-[calc(100%_-_16rem)] min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10'>
         <div className='max-w-6xl mx-auto'>
             <h2 className='text-4xl sm:text-5xl font-extrabold mb-12 text-center'>
-                Users Managment 👥
+                User management
             </h2>
             {
                 loading ? (
                     <div className='text-center text-gray-300 text-lg'>
-                        Loading users ....
+                        Loading users...
                     </div>
                 ):
                 users.length === 0 ?(
                     <div className='text-center text-gray-400 text-lg'>
-                        there's no user recently
+                        No users found.
                     </div>
                 ) :(
                     <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
                         {users.map((user)=>(
-                            <div key={user._id} className='bg-white/10 border border-white/20 backdrop-blur-md rounded-3xl p-6 flex flex-col items-center text-center shadow-lg hover:shadow-indigo-500/40 transition-all '>
-                                <div className='w-20 h-20 rounded-full from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center mb-4 overflow-hidden'>
+                            <div key={user._id} className='bg-white/10 border gap-y-1 border-white/20 backdrop-blur-md rounded-3xl p-2 flex flex-col items-center text-center shadow-lg hover:shadow-indigo-500/40 transition-all '>
+                                <div className='w-20 h-20 rounded-full from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center  overflow-hidden'>
                                     {user.avatar ? (
-                                        <img src={user.avatar} className='w-20 h-20 rounded-full object-cover ' />
+                                        <img src={user.avatar} alt={`${user.name}'s avatar`} className='w-20 h-20 rounded-full object-cover ' />
                                     ):(
                                         <User className='w-10 h-10 text-white'/>
                                     )}
@@ -97,21 +115,21 @@ const Users = () => {
                                 <p className='text-gray-300 text-sm mb-3'>
                                     {user.email}
                                 </p>
-                                <div className={`px-3 py-1 rounded-full text-sm font-semibold mb-4 ${user.role === "admin" ? "bg-yellow-400/80 text-black flex items-center gap-1" : "bg-cyan-500/80 text-white"}`}>
+                                <div className={`px-4 py-2 rounded-full text-sm font-semibold mb-4 mt-1 ${user.role === "admin" ? "bg-yellow-400/80 text-black flex items-center gap-1" : "bg-cyan-500/80 text-white"}`}>
                                     {user.role === "admin" && <Shield className='w-4 h-4'/>}
-                                    {user.role ==="admin" ? "admin" : "user"}
+                                    {user.role ==="admin" ? "Admin" : "Customer"}
                                 </div>
 
-                                <button onClick={()=>deleteUser(user._id)} disabled={user.role !== "user"} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${user.role === "admin" ? "bg-gray500/40 cursor-not-allowed" : "bg-red-500 hover:bg-red-600"}`}>
+                                <button onClick={()=>deleteUser(user._id)} disabled={user.role !== "user"} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${user.role === "admin" ? "bg-gray-500/40 cursor-not-allowed" : "bg-red-500 hover:bg-red-600"}`}>
                                     <Trash2 className='w-5 h-5'/> Delete User
                                 </button>
 
-                                <button onClick={()=>promoteToAdmin(user._id)} disabled={user.role !== "admin"} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${user.role === "admin" ? "bg-gray500/40 cursor-not-allowed" : "bg-yellow-500 hover:bg-red-600"}`}>
+                                <button onClick={()=>promoteToAdmin(user._id)} disabled={user.role === "admin"} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${user.role === "admin" ? "bg-gray-500/40 cursor-not-allowed" : "bg-yellow-500 hover:bg-yellow-600"}`}>
                                     <Shield className='w-5 h-5'/>
-                                    {user.role === "admin" ? "admin" : "promote to Admin"}
+                                    {user.role === "admin" ? "Admin" : "Promote to admin"}
                                 </button>
-                                <button onClick={()=>demoteToUser(user._id)} disabled={user.role !== "admin"} className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${user.role === "admin" ? "bg-gray500/40 cursor-not-allowed" : "bg-red-500 hover:bg-red-600"}`}>
-                                    <User className='w-5 h-5'/> Demote the user 
+                                <button onClick={()=>demoteToUser(user._id)} disabled={user.role !== "admin"} className={`flex items-center gap-2 px-4 py-2 mb-2 rounded-lg font-semibold transition-all ${user.role === "admin" ? "bg-red-500 hover:bg-red-600" : "bg-gray-500/40 cursor-not-allowed"}`}>
+                                    <User className='w-5 h-5'/> Demote to customer
                                 </button>
                             </div>
                         ))}

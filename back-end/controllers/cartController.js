@@ -1,93 +1,109 @@
 import userModel from "../models/userModel.js";
+import mongoose from "mongoose";
+import { createCartItemKey, isValidVariant } from "../utils/cartItemKey.js";
 
 const addToCart = async (req, res) => {
   try {
-    const userId = req.userId;
     const { id: itemId } = req.body;
-    const removeAll = req.body.removeAll === true;
-    let userDate = await userModel.findById(userId);
-    if (!userDate) {
-      return res.status(404).json({ success: false, message: "User Not Found" });
+    const quantity = Number(req.body.quantity ?? 1);
+    const color = req.body.color ?? "";
+    const size = req.body.size ?? "";
+    if (
+      !mongoose.isValidObjectId(itemId) ||
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > 99 ||
+      typeof color !== "string" ||
+      typeof size !== "string" ||
+      !isValidVariant(color, size)
+    ) {
+      return res.status(400).json({ success: false, message: "Invalid cart item" });
     }
-    let cartData = userDate.cartData || {};
-    const quantity = Number(req.body.quantity) || 1;
-    if (!cartData[itemId]) {
-      cartData[itemId] = quantity;
-    }else{
-      cartData[itemId] += quantity
-    }
-    await userModel.findByIdAndUpdate(userId, { cartData });
-    res.json({ success: true, message: "added to cart" });
+    const cartItemKey = createCartItemKey(itemId, color, size);
 
+    const user = await userModel.findById(req.userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+
+    const cartData = { ...(user.cartData || {}) };
+    cartData[cartItemKey] = Number(cartData[cartItemKey] || 0) + quantity;
+    if (cartData[cartItemKey] > 99) {
+      return res.status(400).json({ success: false, message: "Cart quantity cannot exceed 99" });
+    }
+    user.cartData = cartData;
+    await user.save();
+
+    return res.json({ success: true, message: "Item added to your cart.", cartData });
   } catch (err) {
-    console.log(err);
-    res.json({ success: false, message: err.message });
+    console.error("Failed to add item to cart:", err);
+    return res.status(500).json({ success: false, message: "Unable to update cart" });
   }
 };
 
 const removeFromCart = async (req, res) => {
   try {
-    const userId = req.userId;
     const { id: itemId } = req.body;
+    const color = req.body.color ?? "";
+    const size = req.body.size ?? "";
+    if (
+      !mongoose.isValidObjectId(itemId) ||
+      typeof color !== "string" ||
+      typeof size !== "string" ||
+      !isValidVariant(color, size)
+    ) {
+      return res.status(400).json({ success: false, message: "Cart item is required" });
+    }
+    const cartItemKey = createCartItemKey(itemId, color, size);
 
-    const userData = await userModel.findById(userId);
-    if (!userData) {
-      return res.status(404).json({ success: true, message: "user not found" });
+    const user = await userModel.findById(req.userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
     }
-    if (itemId) {
-      if (userData.cartData[itemId]) {
-        if (removeAll) {
-          delete userData.cartData[itemId];
-        } else {
-          userData.cartData[itemId] -= 1;
-        }
-        if (userData.cartData[itemId] <= 0) delete userData.cartData[itemId];
-      }
-    } else {
-      userData.cartData = {};
+
+    const cartData = { ...(user.cartData || {}) };
+    if (req.body.removeAll === true || cartData[cartItemKey] <= 1) {
+      delete cartData[cartItemKey];
+    } else if (cartData[cartItemKey]) {
+      cartData[cartItemKey] -= 1;
     }
-    await userData.save();
-    res.status(200).json({
-      success: true,
-      message: itemId ? "item removed from cart" : "cart cleared successfully",
-      cartData: userData.cartData,
-    });
+
+    user.cartData = cartData;
+    await user.save();
+    return res.json({ success: true, message: "Item removed from your cart.", cartData });
   } catch (err) {
-    console.log(err);
-    res.json({ success: false, message: err.message });
+    console.error("Failed to remove item from cart:", err);
+    return res.status(500).json({ success: false, message: "Unable to update cart" });
   }
 };
 
 const getCart = async (req, res) => {
   try {
-    const userId = req.userId;
-    let userData = await userModel.findById(userId);
-    if (!userData) {
-      return res.status(404).json({ success: true, message: "User Not Found" });
+    const user = await userModel.findById(req.userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
     }
-    res.json({ success: true, cartData: userData.cartData || {} });
+    return res.json({ success: true, cartData: user.cartData || {} });
   } catch (err) {
-    console.log(err);
-    res.json({ success: true, message: err.message });
+    console.error("Failed to load cart:", err);
+    return res.status(500).json({ success: false, message: "Unable to load cart" });
   }
 };
 
 const clearCart = async (req, res) => {
   try {
-    const userId = req.userId;
-
-    const user = await userModel.findById(userId);
+    const user = await userModel.findById(req.userId);
     if (!user) {
-      return res.status(404).json({ success: true, message: "user not found" });
+      return res.status(404).json({ success: false, message: "User not found" });
     }
-    const cartData = user.cartData || {};
+
     user.cartData = {};
     await user.save();
-    res.json({ success: true, message: "cart fetched and cleared successfully" , cartData});
+    return res.json({ success: true, message: "Cart cleared successfully.", cartData: {} });
   } catch (err) {
-    console.log(err);
-    res.json({ success: true, message: err.message });
+    console.error("Failed to clear cart:", err);
+    return res.status(500).json({ success: false, message: "Unable to clear cart" });
   }
 };
 
-export {addToCart , removeFromCart , getCart , clearCart}
+export { addToCart, removeFromCart, getCart, clearCart };
