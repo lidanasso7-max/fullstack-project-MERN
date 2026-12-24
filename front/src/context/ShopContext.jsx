@@ -34,7 +34,7 @@ const ShopContextProvider = ({ children }) => {
     let active = true;
     const loadProducts = async () => {
       try {
-        const res = await axios.get(`${API_URL}/api/product/list`);
+        const res = await axios.get(`${VITE_API_URL}/api/product/list`);
         if (!res.data.success || !Array.isArray(res.data.data)) {
           throw new Error(res.data.message || "Invalid product response");
         }
@@ -56,9 +56,8 @@ const ShopContextProvider = ({ children }) => {
     let active = true;
     const loadCart = async () => {
       try {
-        const res = await axios.post(
-          `${API_URL}/api/cart/get`,
-          {},
+        const res = await axios.get(
+          `${VITE_API_URL}/api/cart/get`,
           { headers: { token } },
         );
         if (active && res.data.success) {
@@ -83,7 +82,7 @@ const ShopContextProvider = ({ children }) => {
     if (token) {
       try {
         const res = await axios.post(
-          `${API_URL}/api/cart/add`,
+          `${VITE_API_URL}/api/cart/add`,
           { id: itemId, quantity, color, size },
           { headers: { token } },
         );
@@ -112,7 +111,7 @@ const ShopContextProvider = ({ children }) => {
     if (token) {
       try {
         const res = await axios.post(
-          `${API_URL}/api/cart/remove`,
+          `${VITE_API_URL}/api/cart/remove`,
           { id: itemId, removeAll, color, size },
           { headers: { token } },
         );
@@ -140,7 +139,7 @@ const ShopContextProvider = ({ children }) => {
 
     try {
       const res = await axios.post(
-        `${API_URL}/api/cart/clear`,
+        `${VITE_API_URL}/api/cart/clear`,
         {},
         { headers: { token } },
       );
@@ -169,7 +168,7 @@ const ShopContextProvider = ({ children }) => {
     removeFromCart,
     getTotalCartAmount,
     token,
-    url: API_URL,
+    url: VITE_API_URL,
     setToken,
     clearCart,
     setCartItems,
