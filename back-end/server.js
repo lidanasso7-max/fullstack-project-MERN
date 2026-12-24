@@ -9,6 +9,7 @@ import productRouter from "./routes/productRoute.js"
 import cartRouter from "./routes/cartRoutes.js"
 import adminRouter from './routes/adminRoutes.js'
 import notificationsRoutes from "./routes/notificationsRoutes.js"
+
 const app = express()
 
 const PORT =process.env.PORT || 4000
@@ -34,9 +35,13 @@ app.get("/" , (req ,res)=>{
 
 const startServer = async () => {
     await connectDB()
-    app.listen(PORT, () => {
-        console.log(`Server listening on port ${PORT}.`)
-    })
+    if (!process.env.VERCEL) {
+        app.listen(PORT, () => {
+            console.log(`Server listening on port ${PORT}.`)
+        })
+    }
 }
 
 startServer()
+
+export default app
