@@ -11,7 +11,7 @@ import adminRouter from './routes/adminRoutes.js'
 import notificationsRoutes from "./routes/notificationsRoutes.js"
 const app = express()
 
-const PORT = 4000
+const PORT =process.env.PORT || 4000
 const uploadsDirectory = fileURLToPath(new URL("./uploads/", import.meta.url))
 
 app.use(express.json())
