@@ -2,15 +2,16 @@ import axios from "axios";
 import { Loader2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
+import { API_URL } from "../config/api";
 
 const Orders = () => {
-  const url = "http://localhost:4000";
+  const API_URL = "http://localhost:4000";
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const updateStatus = async (orderId, newStatus) => {
     try {
-      const res = await axios.post(`${url}/api/order/status`, {
+      const res = await axios.post(`${API_URL}/api/order/status`, {
         orderId,
         status: newStatus,
       },
@@ -33,7 +34,7 @@ const Orders = () => {
     let active = true;
     const loadOrders = async () => {
       try {
-        const res = await axios.get(`${url}/api/order/list`, {
+        const res = await axios.get(`${API_URL}/api/order/list`, {
           headers: { token: localStorage.getItem("adminToken") },
         });
         if (active) {
@@ -51,7 +52,7 @@ const Orders = () => {
     return () => {
       active = false;
     };
-  }, [url]);
+  }, [API_URL]);
 
   if (loading) {
     return (
@@ -107,7 +108,7 @@ const Orders = () => {
                         <div className="flex items-center gap-2">
                           {item.image && (
                             <img
-                              src={`${url}/images/${encodeURIComponent(item.image)}`}
+                              src={`${API_URL}/images/${encodeURIComponent(item.image)}`}
                               alt={item.name}
                               className="w-10 h-10 object-cover rounded"
                             />

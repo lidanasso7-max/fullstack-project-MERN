@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config/api";
 
 const AdminLogin = () => {
   const [email, setEmail] = useState("");
@@ -8,7 +9,6 @@ const AdminLogin = () => {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const url = "http://localhost:4000";
 
   const navigate = useNavigate();
 
@@ -24,7 +24,7 @@ const AdminLogin = () => {
     setError("");
     setSubmitting(true);
     try {
-      const { data } = await axios.post(`${url}/api/admin/login`, {
+      const { data } = await axios.post(`${API_URL}/api/admin/login`, {
         email,
         password,
       });

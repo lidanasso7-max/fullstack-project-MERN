@@ -2,15 +2,15 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { Bell, Trash2, CheckCircle } from "lucide-react";
 import toast from "react-hot-toast";
+import { API_URL } from "../config/api";
 
 const Notifications = () => {
-  const url = "http://localhost:4000";
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const deleteNotification = async (id) => {
     try {
-      await axios.delete(`${url}/api/notifications/delete/${id}`, {
+      await axios.delete(`${API_URL}/api/notifications/delete/${id}`, {
         headers: { token: localStorage.getItem("adminToken") },
       });
       setNotifications((prev) => prev.filter((n) => n._id !== id));
@@ -21,7 +21,7 @@ const Notifications = () => {
 
   const clearAll = async () => {
     try {
-      await axios.delete(`${url}/api/notifications/clear`, {
+      await axios.delete(`${API_URL}/api/notifications/clear`, {
         headers: { token: localStorage.getItem("adminToken") },
       });
       setNotifications([]);
@@ -33,7 +33,7 @@ const Notifications = () => {
   const markAsRead = async (id) => {
     try {
       await axios.patch(
-        `${url}/api/notifications/read/${id}`,
+        `${API_URL}/api/notifications/read/${id}`,
         {},
         { headers: { token: localStorage.getItem("adminToken") } },
       );
@@ -49,7 +49,7 @@ const Notifications = () => {
     let active = true;
     const loadNotifications = async () => {
       try {
-        const res = await axios.get(`${url}/api/notifications/list`, {
+        const res = await axios.get(`${API_URL}/api/notifications/list`, {
           headers: { token: localStorage.getItem("adminToken") },
         });
         if (active) setNotifications(res.data.data || []);
@@ -64,7 +64,7 @@ const Notifications = () => {
     return () => {
       active = false;
     };
-  }, [url]);
+  }, [API_URL]);
   return (
     <section className="min-h-screen md:ml-64 md:w-[calc(100%_-_16rem)] bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10">
       <div className="max-w-5xl mx-auto">

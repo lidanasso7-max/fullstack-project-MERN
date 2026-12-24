@@ -1,15 +1,14 @@
 import { useState } from "react";
 import axios from "axios";
+import { API_URL } from "../config/api";
 
 const Add = () => {
-
-  const url = "http://localhost:4000"; // the server address :
 
   const [image, setImage] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [data, setData] = useState({
     name: "",
-    description : "",
+    description: "",
     price: "",
     category: "Men",
   });
@@ -42,7 +41,7 @@ const Add = () => {
 
     setSubmitting(true);
     try {
-      const res = await axios.post(`${url}/api/product/add`, formData, {
+      const res = await axios.post(`${API_URL}/api/product/add`, formData, {
         headers: { token: localStorage.getItem("adminToken") },
       });
 
@@ -51,11 +50,16 @@ const Add = () => {
         setImage(null);
         alert("Product added successfully.");
       } else {
-        alert(res.data.message || "Unable to add the product. Please try again.");
+        alert(
+          res.data.message || "Unable to add the product. Please try again.",
+        );
       }
     } catch (err) {
       console.error("Failed to add product:", err);
-      alert(err.response?.data?.message || "Unable to add the product. Please try again.");
+      alert(
+        err.response?.data?.message ||
+          "Unable to add the product. Please try again.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -68,9 +72,7 @@ const Add = () => {
     >
       <form onSubmit={onSubmitHandler}>
         <div className="flex flex-col items-start z-10 max-w-2xl mx-auto bg-white/10 backdrop-blur-md p-10 rounded-3xl shadow-xl">
-          <h2 className="text-3xl font-bold mb-6 text-center">
-            Add a product
-          </h2>
+          <h2 className="text-3xl font-bold mb-6 text-center">Add a product</h2>
           <div className="space-y-4">
             <input
               type="text"
@@ -113,7 +115,6 @@ const Add = () => {
               <option>Electronics</option>
               <option>Cosmetics</option>
             </select>
-            
             <input
               type="file"
               accept="image/*"

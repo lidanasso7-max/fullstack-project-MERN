@@ -1,16 +1,16 @@
 import { useEffect , useState } from 'react'
 import {Trash2 , Shield , User } from 'lucide-react'
 import axios from 'axios'
+import { API_URL } from '../config/api'
 
 const Users = () => {
-    const url = 'http://localhost:4000'
     const [users , setUsers] = useState([])
     const [loading , setLoading] = useState(true)
 
     const demoteToUser = async(id)=>{
         try{
             const {data} = await axios.put(
-                `${url}/api/users/demote/${id}`,
+                `${API_URL}/api/users/demote/${id}`,
                 {},
                 {headers:{token:localStorage.getItem("adminToken")}}
             )
@@ -29,7 +29,7 @@ const Users = () => {
     const promoteToAdmin = async(id)=>{
         try{
             const {data} = await axios.put(
-                `${url}/api/users/make-admin/${id}`,
+                `${API_URL}/api/users/make-admin/${id}`,
                 {},
                 {headers:{token:localStorage.getItem("adminToken")}}
             )
@@ -47,7 +47,7 @@ const Users = () => {
     const deleteUser = async(id)=>{
         if(!window.confirm("Are you sure you want to delete this user?")) return;
             try{
-                const res = await axios.delete(`${url}/api/users/delete/${id}`, {
+                const res = await axios.delete(`${API_URL}/api/users/delete/${id}`, {
                     headers: { token: localStorage.getItem("adminToken") }
                 })
                 if(res.data && res.data.success){
@@ -66,7 +66,7 @@ const Users = () => {
       let active = true;
       const loadUsers = async () => {
         try {
-          const res = await axios.get(`${url}/api/users/list`, {
+          const res = await axios.get(`${API_URL}/api/users/list`, {
             headers: { token: localStorage.getItem("adminToken") }
           });
           if (active) setUsers(res.data?.success ? res.data.data || [] : []);
@@ -81,7 +81,7 @@ const Users = () => {
       return () => {
         active = false;
       };
-    }, [url]);
+    }, [API_URL]);
   return (
     <section className='md:ml-64 md:w-[calc(100%_-_16rem)] min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10'>
         <div className='max-w-6xl mx-auto'>

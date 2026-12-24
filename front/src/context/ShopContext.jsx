@@ -3,7 +3,10 @@ import { all_products } from "../assets/data";
 import axios from "axios";
 import { ShopContext } from "./ShopContext.js";
 import { createCartItemKey, parseCartItemKey } from "../utils/cartItemKey.js";
-const API_URL = "http://localhost:4000";
+
+const VITE_API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:4000"
+).replace(/\/+$/, "");
 
 const loadSavedCart = () => {
   try {

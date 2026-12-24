@@ -1,17 +1,17 @@
 import { useState, useEffect } from "react";
 import { Trash2 } from "lucide-react";
 import axios from "axios";
+import { API_URL } from "../config/api";
 
 const List = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const url = "http://localhost:4000";
 
   useEffect(() => {
     let active = true;
     const fetchProducts = async () => {
       try {
-        const res = await axios.get(`${url}/api/product/list`);
+        const res = await axios.get(`${API_URL}/api/product/list`);
         if (active) setProducts(res.data.success ? res.data.data : []);
       } catch (err) {
         console.error("Failed to load products:", err);
@@ -24,12 +24,12 @@ const List = () => {
     return () => {
       active = false;
     };
-  }, [url]);
+  }, [API_URL]);
 
   const handleDelete = async (id) => {
     try {
       const res = await axios.post(
-        `${url}/api/product/remove`,
+        `${API_URL}/api/product/remove`,
         { id },
         { headers: { token: localStorage.getItem("adminToken") } },
       );
@@ -62,7 +62,7 @@ const List = () => {
               className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 flex flex-col justify-between shadow-lg"
             >
               <img
-                src={`${url}/images/${encodeURIComponent(product.image)}`}
+                src={`${API_URL}/images/${encodeURIComponent(product.image)}`}
                 alt={product.name}
                 className="w-full h-48 object-contain mb-4 rounded-xl"
               />
