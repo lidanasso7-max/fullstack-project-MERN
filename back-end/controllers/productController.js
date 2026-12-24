@@ -5,7 +5,9 @@ import productModel from "../models/productModel.js";
 
 const uploadsDirectory = fileURLToPath(new URL("../uploads/", import.meta.url));
 
+
 const removeUploadedFile = async (file) => {
+  if (process.env.VERCEL || !file?.path) return;
   try {
     await fs.unlink(file.path);
   } catch (err) {
@@ -36,7 +38,7 @@ const addProduct = async (req, res) => {
       description: req.body.description.trim(),
       price,
       category: req.body.category.trim(),
-      image: req.file.filename,
+      image: req.file.filename || `${Date.now()}-${path.basename(req.file.originalname)}`,
     });
 
     return res.status(201).json({ success: true, data: product, message: "Product added successfully." });
@@ -64,13 +66,15 @@ const removeProduct = async (req, res) => {
       return res.status(404).json({ success: false, message: "Product not found" });
     }
 
-    const filename = path.basename(product.image);
-    if (filename === product.image) {
-      try {
-        await fs.unlink(path.join(uploadsDirectory, filename));
-      } catch (err) {
-        if (err.code !== "ENOENT") {
-          console.error("Failed to remove product image:", err);
+    if (!process.env.VERCEL && product.image) {
+      const filename = path.basename(product.image);
+      if (filename === product.image) {
+        try {
+          await fs.unlink(path.join(uploadsDirectory, filename));
+        } catch (err) {
+          if (err.code !== "ENOENT") {
+            console.error("Failed to remove product image:", err);
+          }
         }
       }
     }

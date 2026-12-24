@@ -8,12 +8,14 @@ import adminAuth from "../middleware/adminAuth.js"
 const productRouter = express.Router()
 const uploadsDirectory = fileURLToPath(new URL("../uploads/", import.meta.url))
 
-const storage = multer.diskStorage({
-    destination:uploadsDirectory,
-    filename:(req,file,cb)=>{
-        return cb(null , `${Date.now()}-${path.basename(file.originalname)}`)
-    }
-})
+const storage = process.env.VERCEL
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination: uploadsDirectory,
+      filename: (req, file, cb) => {
+        return cb(null, `${Date.now()}-${path.basename(file.originalname)}`)
+      },
+    })
 
 const upload = multer({
     storage,
