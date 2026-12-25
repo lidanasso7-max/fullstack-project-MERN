@@ -8,6 +8,7 @@ export const LogIn = () => {
   const navigate = useNavigate()
   const {url , setToken} = useContext(ShopContext)
   const [error, setError] = useState("");
+  const [submiting , setSubmiting] = useState(false)
   const [formData , setFormData] = useState({
     email:"",
     password:""
@@ -21,6 +22,7 @@ export const LogIn = () => {
 
   const onLogin=async (event)=>{
     event.preventDefault()
+    setSubmiting(true)
     setError("")
     try{
       const res = await axios.post(`${url}/api/user/login` , formData)
@@ -33,6 +35,8 @@ export const LogIn = () => {
       }
     }catch(error){
       setError(error.response?.data?.message || "Could not connect to the server. Please try again.")
+    }finally{
+      setSubmiting(false)
     }
   }
 
@@ -64,6 +68,7 @@ export const LogIn = () => {
         />
         <button
           type="submit"
+          disabled={submiting}
           className="bg-linear-to-r from-cyan-400 to-blue-500 px-6 py-3 rounded-2xl font-semibold text-white hover:opacity-90 transition-all shadow-lg cursor-pointer w-full"
         >
           Sign In
@@ -72,7 +77,7 @@ export const LogIn = () => {
       </form>
       <p className="mt-6 text-center text-gray-300">
         Don’t have an account?{" "}
-        <span onClick={() => navigate("/signup")} className="text-cyan-400 font-semibold cursor-pointer hover:underline ">
+        <span onClick={() => navigate("/signup")}  className="text-cyan-400 font-semibold cursor-pointer hover:underline ">
           Create one
         </span>
       </p>
