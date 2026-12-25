@@ -128,24 +128,32 @@ export const makeAdmin = async(req , res)=>{
   }
 }
 
-export const demoteToUser = async(req ,res)=>{
+export const demoteToUser = async (req, res) => {
   try {
-    const {id} = req.params
-    const user = await userModel.findById(id)
-    if(!user){
-      return res.status(404).json({success:false  , message :"User not found"})
+    const { id } = req.params;
+    const updatedUser = await userModel.findByIdAndUpdate(
+      id,
+      { role: "user" },
+      { new: true }
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({ success: false, message: "User not found" });
     }
-    if(user.role !== "admin"){
-      return res.status(400).json({success:false , message : "User is not an admin"})
-    }
-    user.role = "user"
-    await user.save()
-    res.json({success:true , message : "User demoted successfully.", data:{_id:user._id, role:user.role}})
-  }catch(err){
-      console.error("Failed to demote user:", err)
-      res.status(500).json({success:false , message:"Unable to demote user. Please try again."})
+
+    return res.json({
+      success: true,
+      message: "User demoted successfully.",
+      data: { _id: updatedUser._id, role: updatedUser.role },
+    });
+  } catch (err) {
+    console.error("Failed to demote user:", err);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to demote user. Please try again.",
+    });
   }
-}
+};
 
 
 export {loginUser , registerUser}
