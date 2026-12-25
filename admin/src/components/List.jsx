@@ -10,6 +10,7 @@ const List = () => {
   useEffect(() => {
     let active = true;
     const fetchProducts = async () => {
+      setLoading(true)
       try {
         const res = await axios.get(`${API_URL}/api/product/list`);
         if (active) setProducts(res.data.success ? res.data.data : []);

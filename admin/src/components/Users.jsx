@@ -77,38 +77,42 @@ const Users = () => {
   };
 
   useEffect(() => {
-  let active = true;
+    let active = true;
 
-  const loadUsers = async () => {
-    setLoading(true);
-    setError("");
+    const loadUsers = async () => {
+      setLoading(true);
+      setError("");
 
-    try {
-      const res = await axios.get(`${API_URL}/api/users/list`, {
-        headers: { token: localStorage.getItem("adminToken") },
-      });
+      try {
+        const res = await axios.get(`${API_URL}/api/users/list`, {
+          headers: { token: localStorage.getItem("adminToken") },
+        });
 
-      if (!res.data?.success) {
-        throw new Error(res.data?.message || "Unable to load users.");
+        if (!res.data?.success) {
+          throw new Error(res.data?.message || "Unable to load users.");
+        }
+
+        if (active) setUsers(res.data.data);
+      } catch (err) {
+        console.error("Failed to load users:", err);
+        if (active) {
+          setUsers([]);
+          setError(
+            err.response?.data?.message ||
+              err.message ||
+              "Unable to load users.",
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
       }
+    };
 
-      if (active) setUsers(res.data.data);
-    } catch (err) {
-      console.error("Failed to load users:", err);
-      if (active) {
-        setUsers([]);
-        setError(err.response?.data?.message || err.message || "Unable to load users.");
-      }
-    } finally {
-      if (active) setLoading(false);
-    }
-  };
-
-  loadUsers();
-  return () => {
-    active = false;
-  };
-}, [API_URL]);
+    loadUsers();
+    return () => {
+      active = false;
+    };
+  }, [API_URL]);
   return (
     <section className="md:ml-64 md:w-[calc(100%_-_16rem)] min-h-screen bg-linear-to-r from-indigo-900 via-purple-900 to-pink-900 text-white py-24 px-6 sm:px-10">
       <div className="max-w-6xl mx-auto">
