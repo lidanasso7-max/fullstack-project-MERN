@@ -7,7 +7,7 @@ import { Stripe } from "stripe";
 import { createCartItemKey, isValidVariant } from "../utils/cartItemKey.js";
 
 const SHIPPING_FEE_CENTS = 200;
-const FRONTEND_URL = "http://localhost:5173";
+const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
 const isNonEmptyString = (value) => typeof value === "string" && value.trim().length > 0;
 
 const getStripeClient = () => {
