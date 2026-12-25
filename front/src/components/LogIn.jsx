@@ -71,7 +71,7 @@ export const LogIn = () => {
           disabled={submiting}
           className="bg-linear-to-r from-cyan-400 to-blue-500 px-6 py-3 rounded-2xl font-semibold text-white hover:opacity-90 transition-all shadow-lg cursor-pointer w-full"
         >
-          Sign In
+          {submiting ? "signing in" : "sign in"}
         </button> 
         {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
       </form>
